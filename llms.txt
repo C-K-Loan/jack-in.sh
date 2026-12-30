@@ -1,0 +1,68 @@
+# jack-in
+
+> jack-in runs AI coding agents as named tmux sessions with verified messaging between them, on one machine or many.
+
+## Docs
+
+- [Accounts: switch subscription accounts](https://jack-in.sh/docs/accounts/): Keep several Claude or Codex accounts and move a running agent between them without losing the conversation.
+- [Branch a conversation and back up transcripts](https://jack-in.sh/docs/branch-backup/): Fork a child session from a parent conversation, and keep opt-in backups of agent transcripts.
+- [Configuration and environment variables](https://jack-in.sh/docs/config/): cct works with no config file. A profile and CCT_ variables change defaults, with a fixed precedence order.
+- [Local web dashboard and its tabs](https://jack-in.sh/docs/dashboard/): Run the optional cct dashboard on your own machine and see sessions, inbox, timeline, logs and more.
+- [The central database: one registry for every host](https://jack-in.sh/docs/db/): An optional SQLite primary that keeps orgs, mappings and reports consistent across hosts. Off by default.
+- [cct doctor and troubleshooting](https://jack-in.sh/docs/doctor/): Run cct doctor for read-only host checks and cct engines to see why an agent would fail to start.
+- [Antigravity CLI engine (--engine agy)](https://jack-in.sh/docs/engines/agy/): How cct runs Antigravity CLI: the launch command, resume and identity, model flags, send check and known limits.
+- [aider engine (--engine aider)](https://jack-in.sh/docs/engines/aider/): How cct runs aider: the launch command, resume and identity, model flags, send check and known limits.
+- [Claude Code engine (--engine claude)](https://jack-in.sh/docs/engines/claude/): How cct runs Claude Code: conversation ids, resume, model flags, send checks, accounts and limits.
+- [Codex engine (--engine codex)](https://jack-in.sh/docs/engines/codex/): How cct runs Codex: the launch command, resume and identity, model flags, send check and known limits.
+- [Crush engine (--engine crush)](https://jack-in.sh/docs/engines/crush/): How cct runs Crush: the launch command, resume and identity, model flags, send check and known limits.
+- [Dummy engine: try cct without an API key](https://jack-in.sh/docs/engines/dummy/): A free offline fake of Claude Code for trying cct commands and testing blocked or busy sends.
+- [Gemini CLI engine (--engine gemini)](https://jack-in.sh/docs/engines/gemini/): How cct runs Gemini CLI: the launch command, resume and identity, model flags, send check and known limits.
+- [goose engine (--engine goose)](https://jack-in.sh/docs/engines/goose/): How cct runs goose: the launch command, resume and identity, model flags, send check and known limits.
+- [Coding agent engines cct supports](https://jack-in.sh/docs/engines/): Claude Code, Codex, opencode, Gemini, Qwen, goose, aider, Crush, Vibe, pi, agy and a dummy: how cct runs each one.
+- [opencode engine (--engine opencode)](https://jack-in.sh/docs/engines/opencode/): How cct runs opencode: the launch command, resume and identity, model flags, send check and known limits.
+- [pi engine (--engine pi)](https://jack-in.sh/docs/engines/pi/): How cct runs pi: the launch command, resume and identity, model flags, send check and known limits.
+- [Qwen Code engine (--engine qwen)](https://jack-in.sh/docs/engines/qwen/): How cct runs Qwen Code: the launch command, resume and identity, model flags, send check and known limits.
+- [Mistral Vibe engine (--engine vibe)](https://jack-in.sh/docs/engines/vibe/): How cct runs Mistral Vibe: the launch command, resume and identity, model flags, send check and known limits.
+- [Fleets and tags: group your agents](https://jack-in.sh/docs/fleets-tags/): Group agents into fleets, start or restore them together, broadcast to them and tag sessions.
+- [Heartbeat: re-prompt an agent on a schedule](https://jack-in.sh/docs/heartbeat/): cct heartbeat sends a message to a session at a fixed interval for a fixed time, and can be listed or stopped.
+- [What is jack-in?](https://jack-in.sh/docs/): jack-in runs AI coding agents as named tmux sessions with verified messaging between them, on one machine or many.
+- [Install cct and its requirements](https://jack-in.sh/docs/install/): Install cct from a checkout or a single file: Python 3.10+, tmux 3.2+, git and one coding agent you sign in to yourself.
+- [Fleets that span several machines](https://jack-in.sh/docs/model/cross-host-fleets/): Run one fleet across hosts listed in ~/.cct/hosts, with verified sends and moves over plain ssh.
+- [Hand files and tasks to the human](https://jack-in.sh/docs/model/handoff/): cct handoff copies a file into a review tree and tells the human; tasks and status keep work visible.
+- [The human gate: actions only a person may do](https://jack-in.sh/docs/model/human-gate/): Which cct actions are reserved for a person, how the check works and what it cannot stop.
+- [What cct guarantees when things fail](https://jack-in.sh/docs/model/): What happens when targets are busy, senders die, hosts sleep or tmux crashes, and where each guarantee stops.
+- [The kill guard](https://jack-in.sh/docs/model/killguard/): A safety net that refuses kills of tmux, the daemon and other critical processes, and guards the live checkout.
+- [Recover agents after a crash](https://jack-in.sh/docs/model/recover/): cct recover finds agents that died in a crash and revives the same conversations; autorevive does it for you.
+- [The queue for sleeping hosts](https://jack-in.sh/docs/model/sleeping-host-queue/): A send to an unreachable host is queued on the sender and delivered later, in order and once.
+- [Verified delivery and send exit codes](https://jack-in.sh/docs/model/verified-delivery/): What each cct send exit code means, when to resend and how strong the proof is on each engine.
+- [Monitor agents and reap idle ones](https://jack-in.sh/docs/monitor-reap/): cct monitor shows live agent state, and the idle reaper stops idle Claude sessions that can be resumed without loss.
+- [The interactive picker and cct top](https://jack-in.sh/docs/picker-top/): A bare cct opens a picker of your sessions, and cct top shows a live resource view of them.
+- [calls plugin: dashboard audio bridge](https://jack-in.sh/docs/plugins/calls/): The calls plugin adds the server side of a WebRTC audio bridge to the dashboard. There is no call button yet, so it is not usable end to end.
+- [Sandbox cells: isolating agents](https://jack-in.sh/docs/plugins/cells/): A cell is a separate Linux user and container with no network except an allowlist broker. Cells are part of the core, not a plugin.
+- [Plugins and features that are coming](https://jack-in.sh/docs/plugins/coming/): Diff review, browser preview, ACP, file reservations, devcontainer and schedule are not merged yet. This page says what each is planned to do.
+- [fetch plugin: a download queue for a cell](https://jack-in.sh/docs/plugins/fetch/): The fetch plugin lets a sandbox cell search for and queue downloads through a proxy you run, without general network access.
+- [home plugin: last messages in the fleet report](https://jack-in.sh/docs/plugins/home/): The home plugin adds your recent messages and each agent's first reply to the dashboard fleet report. It is off by default.
+- [Plugins and how to enable them](https://jack-in.sh/docs/plugins/): Optional features of jack-in ship as plugins. None load by default. See what each adds, where it loads from and how to enable it.
+- [kanban plugin: a task board in the dashboard](https://jack-in.sh/docs/plugins/kanban/): The kanban plugin adds a Board tab that shows cct tasks in status columns, with automatic placement from agent activity and merged PRs.
+- [sbie plugin: Sandboxie on a Windows host](https://jack-in.sh/docs/plugins/sbie/): The sbie plugin lets a sandbox cell install and run programs in Sandboxie boxes on a Windows host through one narrow loopback proxy.
+- [How to write a plugin](https://jack-in.sh/docs/plugins/writing/): Write a plugin with a plugin.json manifest, a PLUGIN dict and a register function, then verify it with cct plugins check.
+- [Private fleets and transcript backup](https://jack-in.sh/docs/privacy/): Hide a fleet's screen and transcript text from other agents, and keep it out of transcript backups.
+- [Quickstart: run your first agent](https://jack-in.sh/docs/quickstart/): Start a dummy agent without an API key, send it a message, watch it, stop it and resume it in a few commands.
+- [cct CLI reference: every command](https://jack-in.sh/docs/reference/cli/): An index of every cct command, from spawn and send to database maintenance, each linked to its usage, flags and permissions.
+- [CLI reference: inspect agents and hosts](https://jack-in.sh/docs/reference/inspect/): Usage for ls, who, peek, log, monitor, top, idle, budget, doctor, errors, agent-status, verify and the other read commands in cct.
+- [CLI reference: stop, resume, move and archive](https://jack-in.sh/docs/reference/lifecycle/): Usage for kill, restart, restore, recover, switch, move, rollback, wait, archive, heartbeat and the other agent lifecycle commands in cct.
+- [CLI reference: maintenance, backup and database](https://jack-in.sh/docs/reference/maintenance/): Usage for sweep, migrate-ids, migrate-cwds, repoint, journal, backup, db, transcripts and bus, the commands that keep a cct store healthy.
+- [CLI reference: messaging and reporting commands](https://jack-in.sh/docs/reference/messaging/): Usage, flags and permissions for send, broadcast, prompts, answer, inbox, outbox, handoff, digest, fleet-report, mcp and related verbs.
+- [CLI reference: names, fleets, orgs and tasks](https://jack-in.sh/docs/reference/organize/): Usage for rename, tag, role, set-fleet, org, account, settings, yolo, register, project, task and pr, with who may run each.
+- [CLI reference: spawn and attach commands](https://jack-in.sh/docs/reference/spawn/): Every cct command and flag that starts an agent: the bare form, spawn flags, up, branch, adopt, run, roles, engines and init.
+- [Remote agents over ssh](https://jack-in.sh/docs/remote/): Reach agents on other machines with host:name over plain ssh, move them between hosts and pick a host automatically.
+- [Resume and identity: keep the same conversation](https://jack-in.sh/docs/resume-identity/): How cct ties a name to one conversation so it resumes the same context after a stop, crash or rename.
+- [Send a message between agents](https://jack-in.sh/docs/send/): cct send delivers a message to a named agent and tells you whether it arrived, with one exit code per outcome.
+- [Skills: how an agent uses cct](https://jack-in.sh/docs/skills/): Instructions for a coding agent: send messages, report status, spawn helpers and ask the human with cct.
+- [Spawn and resolve agents](https://jack-in.sh/docs/spawn-resolve/): One word, cct <name>, attaches a live agent, resumes a dormant one or starts a new one. Spawn flags explained.
+- [Versions, schema and releases](https://jack-in.sh/docs/versioning/): How cct reports its version, evolves state files, deprecates commands and builds releases.
+- [What changed in cct recently](https://jack-in.sh/docs/whats-new/): User visible changes since 2026-12-23: human only actions, private fleets, cells, backups and upgrade notes.
+
+## Optional
+
+- [Full text](https://jack-in.sh/llms-full.txt)

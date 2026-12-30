@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05060c"><meta name="description" content="jack-in runs Claude Code, Codex and other coding agents as named tmux sessions you can message, resume and watch across machines.">
+  <title>jack-in: coding agents in tmux, across machines</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/theme-tokens.css"><link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "jack-in", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux", "description": "jack-in runs Claude Code, Codex and other coding agents as named tmux sessions you can message, resume and watch across machines."}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which coding agents does it run?", "acceptedAnswer": {"@type": "Answer", "text": "Claude Code, Codex, opencode, Gemini, Qwen, goose, aider, Crush, Vibe, pi, Antigravity and a free dummy engine."}}, {"@type": "Question", "name": "How do I send one agent a message?", "acceptedAnswer": {"@type": "Answer", "text": "Run cct send with the agent's name and your text. The exit code says whether it arrived."}}, {"@type": "Question", "name": "Do I need an API key to try it?", "acceptedAnswer": {"@type": "Answer", "text": "No. The included dummy engine runs the whole loop offline."}}]}]}</script>
+<link rel="canonical" href="https://jack-in.sh/"></head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="jack-in home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="3" fill="#05060c" stroke="#00e5f0" stroke-width="1.5"/><path d="M9 17C4 17 4 26 12 26" fill="none" stroke="#ff2bd6" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="10" width="9" height="14" fill="#00e5f0"/><rect x="18" y="14" width="8" height="6" fill="#e8ffff"/><rect x="21" y="14" width="1.2" height="6" fill="#05060c"/><rect x="23.6" y="14" width="1.2" height="6" fill="#05060c"/></svg>jack-in</a>
+    <nav aria-label="Main navigation"><a href="#story">Why it exists</a><a href="#system">How it works</a><a href="#compare">Compare</a><a href="/plugins/">Plugin Marketplace</a><a href="/docs/">Docs <span aria-hidden="true">↗</span></a></nav>
+    <a class="top-cta" href="#start">Jack in <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse"></span> FIELD NOTES FOR AGENT TEAMS</p>
+        <h1 id="hero-title"><span class="h-a">Jack into your agents.</span> <span class="h-b">Let them jack into you.</span></h1>
+        <p class="subtext">A distributed multi-harness. Claude Code, Codex and nine more, each in a named tmux session, across your machines over plain ssh, run as one swarm.</p>
+        <ul class="highlights">
+          <li><b>Fleets:</b> tag agents, message a whole fleet at once, one report card per fleet, written by its manager agent.</li>
+          <li><b>Voice:</b> dictate in the dashboard. Speech-to-text stays local, no cloud.</li>
+        </ul>
+        <p class="tagline">More agents. Fewer loose ends.</p>
+        <p class="lede">jack-in is a local-first command line that runs coding agents as named tmux sessions on one or many machines. Send work, see what landed, and keep the thread when something drops.</p>
+        <div class="hero-actions"><a class="button primary" href="#start"><span class="jk">JACK IN</span>Try the quickstart <span aria-hidden="true">↗</span></a><a class="text-link" href="/docs/">Read the docs <span aria-hidden="true">↗</span></a></div>
+        <div class="hero-foot"><span>BUILT FOR THE SEAMS</span><span class="rule"></span><span>CLI · OPTIONAL DASHBOARD</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-bar"><span><b>jack-in</b> / session</span><span>jack in &#8596; jack out</span></div>
+        <div class="art-body"><svg class="scene" viewBox="0 0 640 400" role="img" aria-label="Animated scene: a cable from you plugs into a port, terminal panes tile into a swarm of agents, and the agents send signals back to you as an ask and an inbox item.">
+<g class="fade">
+<rect x="274" y="20" width="358" height="360" fill="none" stroke="#00e5f0" stroke-opacity=".35"/>
+<path d="M274 14v-8h10M632 14v-8h-10" fill="none" stroke="#00e5f0" stroke-opacity="0"/>
+<rect x="274" y="352" width="358" height="28" fill="#00e5f0"/><text x="284" y="371" font-size="14" font-weight="700" fill="#05060c" letter-spacing="1">[jack-in] 0:agents*</text>
+<g class="pane p1"><rect x="284" y="32" width="164" height="98" fill="#080c16" stroke="#00e5f0" stroke-opacity=".75" stroke-width="1.5"/><rect x="284" y="32" width="164" height="18" fill="#00e5f0" fill-opacity=".2"/><rect x="292" y="38" width="6" height="6" fill="#00e5f0"/><rect x="304" y="39" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l1"><rect class="ln" x="294" y="62" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="294" y="76" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="90" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="104" width="52" height="5" fill="#00e5f0"/></g></g><g class="pane p2"><rect x="458" y="32" width="164" height="98" fill="#080c16" stroke="#ff2bd6" stroke-opacity=".75" stroke-width="1.5"/><rect x="458" y="32" width="164" height="18" fill="#ff2bd6" fill-opacity=".2"/><rect x="466" y="38" width="6" height="6" fill="#ff2bd6"/><rect x="478" y="39" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l2"><rect class="ln" x="468" y="62" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="468" y="76" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="90" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="104" width="52" height="5" fill="#ff2bd6"/></g></g><g class="pane p3"><rect x="284" y="140" width="164" height="98" fill="#080c16" stroke="#ff2bd6" stroke-opacity=".75" stroke-width="1.5"/><rect x="284" y="140" width="164" height="18" fill="#ff2bd6" fill-opacity=".2"/><rect x="292" y="146" width="6" height="6" fill="#ff2bd6"/><rect x="304" y="147" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l3"><rect class="ln" x="294" y="170" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="294" y="184" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="198" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="212" width="52" height="5" fill="#ff2bd6"/></g></g><g class="pane p4"><rect x="458" y="140" width="164" height="98" fill="#080c16" stroke="#00e5f0" stroke-opacity=".75" stroke-width="1.5"/><rect x="458" y="140" width="164" height="18" fill="#00e5f0" fill-opacity=".2"/><rect x="466" y="146" width="6" height="6" fill="#00e5f0"/><rect x="478" y="147" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l4"><rect class="ln" x="468" y="170" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="468" y="184" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="198" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="212" width="52" height="5" fill="#00e5f0"/></g></g><g class="pane p5"><rect x="284" y="248" width="164" height="98" fill="#080c16" stroke="#00e5f0" stroke-opacity=".75" stroke-width="1.5"/><rect x="284" y="248" width="164" height="18" fill="#00e5f0" fill-opacity=".2"/><rect x="292" y="254" width="6" height="6" fill="#00e5f0"/><rect x="304" y="255" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l5"><rect class="ln" x="294" y="278" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="294" y="292" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="306" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="294" y="320" width="52" height="5" fill="#00e5f0"/></g></g><g class="pane p6"><rect x="458" y="248" width="164" height="98" fill="#080c16" stroke="#6c8087" stroke-opacity=".75" stroke-width="1.5"/><rect x="458" y="248" width="164" height="18" fill="#6c8087" fill-opacity=".2"/><rect x="466" y="254" width="6" height="6" fill="#6c8087"/><rect x="478" y="255" width="46" height="4" fill="#cfe3e8" fill-opacity=".6"/><g class="lns l6"><rect class="ln" x="468" y="278" width="118" height="5" fill="#9fc3c9"/><rect class="ln" x="468" y="292" width="84" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="306" width="132" height="5" fill="#9fc3c9" fill-opacity=".7"/><rect class="ln" x="468" y="320" width="52" height="5" fill="#6c8087"/></g></g>
+<g><rect x="14" y="152" width="96" height="96" fill="#080c16" stroke="#00e5f0" stroke-width="1.5"/><text x="26" y="206" font-size="32" font-weight="700" fill="#00e5f0">&gt;_</text><text x="62" y="236" text-anchor="middle" font-size="12" letter-spacing="2" fill="#9fc3c9">YOU</text></g>
+<g class="cable"><path class="cab" pathLength="100" d="M110 200 C150 160 200 240 252 200" fill="none" stroke="#00e5f0" stroke-width="3"/>
+<g class="flowinw"><path class="flowin" d="M110 200 C150 160 200 240 252 200" fill="none" stroke="#e8ffff" stroke-width="3"/></g>
+<g class="plug"><rect x="250" y="190" width="14" height="20" fill="#00e5f0"/><rect x="262" y="195" width="12" height="10" fill="#e8ffff"/></g>
+<g class="click"><rect x="262" y="184" width="26" height="32" fill="none" stroke="#ff2bd6" stroke-width="2"/></g></g>
+<g class="flowoutw" fill="none" stroke="#ff2bd6" stroke-width="2.5"><path class="flowout" d="M266 212 L215 246 C150 262 90 270 60 292"/><path class="flowout" d="M215 246 C190 266 170 280 150 292"/></g>
+<g class="ico i1"><rect class="ring" x="26" y="294" width="68" height="56" fill="none" stroke="#ff2bd6" stroke-width="2"/><rect x="32" y="300" width="56" height="44" fill="#080c16" stroke="#ff2bd6" stroke-width="1.5"/><rect x="40" y="308" width="40" height="5" fill="#ff7ee8"/><text x="60" y="336" text-anchor="middle" font-size="18" font-weight="700" fill="#ff7ee8">?</text><text x="60" y="372" text-anchor="middle" font-size="12" letter-spacing="2" fill="#ff9aea">ASK</text></g><g class="ico i2"><rect class="ring" x="116" y="294" width="68" height="56" fill="none" stroke="#ff2bd6" stroke-width="2"/><rect x="122" y="300" width="56" height="44" fill="#080c16" stroke="#ff2bd6" stroke-width="1.5"/><path d="M130 318H141L145 326H155L159 318H170V336H130Z" fill="none" stroke="#ff7ee8" stroke-width="2"/><rect x="138" y="306" width="24" height="4" fill="#ff7ee8"/><text x="150" y="372" text-anchor="middle" font-size="12" letter-spacing="2" fill="#ff9aea">INBOX</text></g>
+</g></svg></div>
+        <div class="art-foot">COORDINATION WITHOUT THE FRAGILE MIDDLE</div>
+      </div>
+    </section>
+        <section class="works" aria-labelledby="works-title">
+      <h2 id="works-title" class="works-title">Works with</h2>
+      <div class="works-view"><ul class="works-track"><li>Claude Code</li><li>Codex</li><li>opencode</li><li>Gemini</li><li>Qwen</li><li>goose</li><li>aider</li><li>Crush</li><li>Vibe</li><li>pi</li><li>Antigravity (agy)</li><li>tmux</li><li>ssh</li></ul><ul class="works-track dup" aria-hidden="true"><li>Claude Code</li><li>Codex</li><li>opencode</li><li>Gemini</li><li>Qwen</li><li>goose</li><li>aider</li><li>Crush</li><li>Vibe</li><li>pi</li><li>Antigravity (agy)</li><li>tmux</li><li>ssh</li></ul></div>
+      <p class="works-note">Names and logos belong to their owners. No endorsement implied.</p>
+    </section>
+    <section class="story section" id="story">
+      <div class="section-side"><span class="section-no">A / THE STORY</span><span class="side-line"></span><span>WHY THIS EXISTS</span></div>
+      <div class="story-body"><p class="kicker">THE PROBLEM IS BETWEEN THE MACHINES</p>
+        <h2>Agent swarms that span machines fail at the seams: links drop, processes die, and work has to move. In a two-host test rig, jack-in delivered 1,000 of 1,000 ordered messages through eight injected faults with none lost, duplicated or reordered, and its next message revived an agent after each of 15 induced crashes. That durability costs about 35 times more memory per agent than herdr and a slower spawn, while cross-host send latency is comparable.</h2>
+        <p class="story-note"><span class="note-mark">↳</span> These are results from one emulated two-host rig. They describe this run, not a guarantee or a host power-failure test.</p>
+      </div>
+    </section>
+    <section class="system section" id="system">
+      <div class="section-heading"><div><p class="kicker">DISTRIBUTED BY DESIGN</p><h2>Keep coordination<br>when the link doesn’t.</h2></div><p class="section-intro">Sessions have names. Messages have receipts. If a route breaks, a sender-side outbox can hold the message for replay. A shared view makes the whole fleet legible.</p></div>
+      <div class="system-grid">
+        <article class="system-item"><span class="item-index">ROUTE</span><div class="mini-icon route-icon"><i></i><i></i><i></i></div><h3>Across machines</h3><p>Address a session locally or by host. Relay through SSH; move an agent or a fleet when its work belongs elsewhere.</p></article>
+        <article class="system-item"><span class="item-index">RECEIPT</span><div class="mini-icon receipt-icon">✓</div><h3>Know what arrived</h3><p>Confirmation is checked against the target turn. In the cited fault run, no message was lost, duplicated or reordered.</p></article>
+        <article class="system-item"><span class="item-index">RECOVER</span><div class="mini-icon recover-icon">↻</div><h3>Resume after interruption</h3><p>Resume sessions and recover from process crashes. This is process recovery; physical host failure remains unmeasured.</p></article>
+      </div>
+      <div class="scope-line"><span class="scope-dot"></span><p><strong>Scope, stated plainly.</strong> The fault rig had two network namespaces on one machine. More than two hosts and real host power-off recovery have not been tested.</p><span class="scope-tag">TEST BOUNDARY</span></div>
+    </section>
+    <section class="comparison section" id="compare">
+      <div class="section-side"><span class="section-no">B / THE TRADE</span><span class="side-line"></span><span>NO UNIVERSAL WINNER</span></div>
+      <div class="compare-content"><div class="compare-heading"><p class="kicker">A PRACTICAL COMPARISON</p><h2>Choose the shape<br>that fits your work.</h2><p>Based on documented features and the cited bench run. The comparison is narrow on purpose: the tools solve overlapping, not identical, problems.</p></div>
+        <div class="compare-list">
+          <div class="compare-row row-head"><span>IF YOU NEED…</span><span>jack-in</span><span>OTHERS LEAD HERE</span></div>
+          <div class="compare-row"><span class="compare-need">Durable cross-host coordination</span><span class="compare-us">Named sessions, SSH relay, queued outbox, delivery confirmation</span><span class="compare-other"><a href="https://code.claude.com/docs/en/agent-teams">Claude Code teams document direct teammate messaging</a>; <a href="https://code.claude.com/docs/en/claude-code-on-the-web">cloud sessions use Anthropic-managed infrastructure by default, or a self-hosted environment</a>. Agentastic documents cloud execution.</span></div>
+          <div class="compare-row"><span class="compare-need">Lightweight local sessions</span><span class="compare-us">Recovery and fleet-level status add more machinery</span><span class="compare-other">herdr uses much less idle memory and starts sessions faster in the measured run.</span></div>
+          <div class="compare-row"><span class="compare-need">Worktree-first task isolation</span><span class="compare-us">No built-in worktree creation workflow</span><span class="compare-other">workmux, claude-squad, Vibe Kanban, and Claude Code support worktree or branch workflows.</span></div>
+          <div class="compare-row"><span class="compare-need">A hosted, managed workspace</span><span class="compare-us">No hosted cloud execution tier</span><span class="compare-other">Conductor, OpenHands, Devin, and Agentastic document hosted options.</span></div>
+        </div>
+        <div class="compare-foot"><span>DOCUMENTED FEATURES · NOT A RANKING</span><a href="/bench-report/">Read the benchmark notes <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="system section" id="inside">
+      <div class="section-heading"><div><p class="kicker">WHAT IS INSIDE</p><h2>Engines, plugins<br>and every command.</h2></div><p class="section-intro">The docs cover each engine, each plugin and each command, including what is not finished or not tested.</p></div>
+      <div class="system-grid">
+        <article class="system-item"><span class="item-index">ENGINES</span><h3>Twelve engines</h3><p>Claude Code, Codex, opencode and more behind one command. <a href="/docs/engines/">Compare the engines</a>.</p></article>
+        <article class="system-item"><span class="item-index">PLUGINS</span><h3>Optional, off by default</h3><p>Dashboard extras, a task board and sandbox helpers. <a href="/docs/plugins/">See the plugins</a>.</p></article>
+        <article class="system-item"><span class="item-index">COMMANDS</span><h3>The whole CLI</h3><p>Spawn, send, watch, recover and organize. <a href="/docs/reference/cli/">Read the command reference</a>.</p></article>
+      </div>
+    </section>
+    <section class="system section" id="questions">
+      <div class="section-heading"><div><p class="kicker">SHORT ANSWERS</p><h2>Common<br>questions.</h2></div><p class="section-intro">More detail is one click away in <a href="/docs/">the docs</a>.</p></div>
+      <div class="system-grid">
+        <article class="system-item"><span class="item-index">Q</span><h3>Which coding agents does it run?</h3><p>Claude Code, Codex, opencode, Gemini, Qwen, goose, aider, Crush, Vibe, pi, Antigravity and a free dummy engine.</p></article>
+        <article class="system-item"><span class="item-index">Q</span><h3>How do I send one agent a message?</h3><p>Run cct send with the agent's name and your text. The exit code says whether it arrived.</p></article>
+        <article class="system-item"><span class="item-index">Q</span><h3>Do I need an API key to try it?</h3><p>No. The included dummy engine runs the whole loop offline.</p></article>
+      </div>
+    </section>
+    <section class="start section" id="start">
+      <div class="start-intro"><p class="kicker">A SMALL FIRST STEP</p><h2>See the coordination<br>loop for yourself.</h2><p>Start with the included dummy engine. No API key or real model is needed for the demo.</p></div>
+      <div class="terminal" aria-label="Quickstart commands"><div class="terminal-top"><div class="traffic"><i></i><i></i><i></i></div><span>%0 QUICKSTART / LOCAL</span><span class="terminal-copy">SHELL</span></div><pre><code><span class="prompt">$</span> git clone &lt;repository-url&gt; cct &amp;&amp; cd cct
+<span class="prompt">$</span> mkdir -p ~/.local/bin &amp;&amp; ln -s "$PWD/bin/cct" ~/.local/bin/cct  <span class="comment"># ~/.local/bin must be on PATH</span>
+<span class="prompt">$</span> cct doctor
+<span class="prompt">$</span> cct init
+<span class="prompt">$</span> mkdir -p ~/play &amp;&amp; cd ~/play
+<span class="prompt">$</span> cct demo --new --detach --engine dummy
+<span class="prompt">$</span> cct ls
+<span class="prompt">$</span> cct send --from me demo "hello"
+<span class="prompt">$</span> cct peek demo
+<span class="prompt">$</span> cct demo  <span class="comment"># attach; detach with the tmux prefix, then d</span>
+<span class="prompt">$</span> cct kill demo</code></pre><div class="terminal-note"><span class="terminal-check">✓</span> Dummy agent, local session, visible receipt.</div></div>
+      <p class="quick-note">Replace the repository placeholder with your checkout source. For installation details, engine support, and security notes, start at <a href="/docs/">the docs <span aria-hidden="true">↗</span></a>.</p>
+    </section>
+  </main>
+  <footer class="footer"><a class="wordmark" href="/"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="3" fill="#05060c" stroke="#00e5f0" stroke-width="1.5"/><path d="M9 17C4 17 4 26 12 26" fill="none" stroke="#ff2bd6" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="10" width="9" height="14" fill="#00e5f0"/><rect x="18" y="14" width="8" height="6" fill="#e8ffff"/><rect x="21" y="14" width="1.2" height="6" fill="#05060c"/><rect x="23.6" y="14" width="1.2" height="6" fill="#05060c"/></svg>jack-in</a><span>COORDINATION AT THE EDGE OF THE SESSION</span><div><a href="/plugins/">PLUGINS</a><a href="/docs/">DOCS</a><a href="/bench-report/">BENCH NOTES</a><a href="#">JACK OUT &#9650;</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+/* Shared local design system (cyberpunk / tmux). Docs and landing both import this file.
+   Targets Chromium 84 on the TV: no aspect-ratio, flex gap, clamp(), inset, :is/:where/:has, :focus-visible, color-mix. */
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Chakra Petch";src:url("fonts/chakra-petch-latin-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+
+:root {
+  color-scheme: dark;
+  --brand-bg: #05060c;
+  --brand-fg: #e6f4f7;
+  --brand-text: #cfe3e8;
+  --brand-muted: #a3bcc2;
+  --brand-accent: #00e5f0;
+  --brand-hot: #ff2bd6;
+  --brand-hot-text: #ff7ee8;
+  --brand-line: #1c4a52;
+  --brand-panel: #080c16;
+  --brand-panel-2: #0b111d;
+  --brand-font-display: "Chakra Petch", "JetBrains Mono", monospace;
+  --brand-font-body: "JetBrains Mono", Consolas, Menlo, monospace;
+  --brand-font-mono: "JetBrains Mono", Consolas, Menlo, monospace;
+  --brand-radius: 0;
+}
