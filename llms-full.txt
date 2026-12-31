@@ -2353,7 +2353,7 @@ URL: https://jack-in.sh/docs/plugins/cells/
 
 A cell is an isolated place to run agents: its own Linux user and container, no network of its own, and one way out, an egress broker that passes only what the cell's allowlist names. Cells are part of the **core**, not a plugin, and isolation is off until you turn it on.
 
-Plugins extend cells: [fetch](/docs/plugins/fetch/) and [sbie](/docs/plugins/sbie/).
+
 
 ## What you need
 
@@ -2470,74 +2470,6 @@ Use [`cct heartbeat`](/docs/heartbeat/) to prompt an agent at an interval.
 
 ---
 
-# fetch plugin: a download queue for a cell
-
-URL: https://jack-in.sh/docs/plugins/fetch/
-
-The `fetch` plugin lets a [sandbox cell](/docs/plugins/cells/) search for and queue downloads through a proxy that you run, without giving the cell general network access. It is off by default.
-
-## Enable it
-
-```ini
-# ~/.cct/config
-CCT_PLUGINS=fetch
-CCT_SANDBOX_FETCH_ADDR=10.0.0.5:8443
-```
-
-Then turn fetch on for a cell. Only the human can do this:
-
-```
-cct org set-isolation myorg --fleet downloads on fetch=on
-```
-
-A cell that asks for `fetch=on` without this plugin loaded does not start.
-
-## What it needs
-
-- A Linux `cct` host and a working [cell](/docs/plugins/cells/).
-- A queue proxy running as a separate service. The plugin does not include it.
-- The proxy's token in your secret provider.
-
-## What it adds
-
-```
-cct sandbox-model brief              # the brief for the download agent
-cct sandbox-model template <org>     # the ordered commands that set up such a cell
-```
-
-It also adds the proxy to the cell's allowlist and hands the token to the cell as a container secret. Inside the cell the tool is `cct-fetch`. Besides adding and watching downloads, it has search, control and web search and read commands. The web commands go through the proxy and depend on what your proxy supports.
-
-| Setting | Meaning |
-|---|---|
-| `CCT_SANDBOX_FETCH_ADDR` | the proxy's `ip:port`. No default: unset means no route |
-| `CCT_SANDBOX_FETCH_KEY` | secret name of the proxy token, default `sandbox_fetch_token` |
-| `CCT_SANDBOX_FETCH` | older global on switch, used when no org or fleet sets `fetch=` |
-
-## Security notes
-
-- `fetch=on` also gives the cell rate-limited read access to the public web through the queue proxy, whatever its network setting says. That is why only the human can turn it on.
-- An address in the settings file is not an approval. The cell's stored allowlist must approve it, and `provision-runner` prints the line for you to check.
-- Text from web pages and search results is untrusted input for the agent.
-
-## Questions
-
-### How do I set up a download agent?
-
-Run `cct sandbox-model template <org>` and follow the printed commands in order. It prints them and runs nothing.
-
-### How do I turn fetch off again?
-
-`cct org set-isolation myorg --fleet downloads fetch=off`. Tightening is allowed for agents too.
-
-## Related
-
-- [Plugins](/docs/plugins/)
-- [Sandbox cells](/docs/plugins/cells/)
-- [Human gate](/docs/model/human-gate/)
-- [Configuration](/docs/config/)
-
----
-
 # home plugin: last messages in the fleet report
 
 URL: https://jack-in.sh/docs/plugins/home/
@@ -2607,8 +2539,6 @@ A plugin is **trusted code with the same access as the core**. It sees every sen
 | [home](/docs/plugins/home/) | your recent messages and the replies, in the fleet report | no | no |
 | [kanban](/docs/plugins/kanban/) | a task board tab in the dashboard | no | no |
 | [calls](/docs/plugins/calls/) | the server side of a dashboard audio bridge (no call button yet) | no | yes |
-| [sbie](/docs/plugins/sbie/) | a Sandboxie wrapper on a Windows host and the proxy that cells call | no | yes |
-| [fetch](/docs/plugins/fetch/) | a download queue helper for a sandbox cell | no | yes |
 
 [Cells](/docs/plugins/cells/) are part of the core, not a plugin. Work that is not merged is listed under [Coming](/docs/plugins/coming/).
 
@@ -2623,7 +2553,7 @@ A plugin under `<CCT_DIR>/plugins/` is refused if another user could change it: 
 
 ## The security plugin rule
 
-`calls`, `fetch` and `sbie` hold a security boundary (the name `cells` is reserved the same way). A checkout loads them from its own `plugins/` only. If `<CCT_DIR>/plugins/<name>` also exists, `cct` refuses and names both paths. The single file `cct.pyz` carries no plugin code, so a `cct.pyz` install loads them from `<CCT_DIR>/plugins/`.
+`calls` holds a security boundary (the name `cells` is reserved the same way). A checkout loads them from its own `plugins/` only. If `<CCT_DIR>/plugins/<name>` also exists, `cct` refuses and names both paths. The single file `cct.pyz` carries no plugin code, so a `cct.pyz` install loads them from `<CCT_DIR>/plugins/`.
 
 ## The manifest is enforced
 
@@ -2727,86 +2657,6 @@ Either your device is not one of the owner's, or the card belongs to another pro
 - [Plugins](/docs/plugins/)
 - [Dashboard](/docs/dashboard/)
 - [Handoff and tasks](/docs/model/handoff/)
-
----
-
-# sbie plugin: Sandboxie on a Windows host
-
-URL: https://jack-in.sh/docs/plugins/sbie/
-
-The `sbie` plugin lets a [sandbox cell](/docs/plugins/cells/) install and launch programs inside Sandboxie boxes on a Windows host. It has two halves: **boxd** runs on the Windows host, and **boxproxy** runs on the `cct` host and is the only thing the cell can call. It is off by default.
-
-## Enable it
-
-On the `cct` host:
-
-```ini
-# ~/.cct/config
-CCT_PLUGINS=sbie
-```
-
-boxd needs no `CCT_PLUGINS`. It runs on Windows from its own copy of `plugins/sbie/` with `python -m plugins.sbie.sbiemain`.
-
-## What it needs
-
-- A Linux `cct` host, `ssh`, and `systemctl` if you use the managed unit.
-- A Windows host with Sandboxie-Plus, 7-Zip and boxd installed, including its forced SSH command and firewall rules (files in `plugins/sbie/etc/`). `cct plugins check sbie` cannot check that side.
-- An SSH key from your secret provider, and a pinned host key.
-- A GPU state URL. Box calls are refused without it.
-
-## Commands
-
-```
-cct sandbox-model box-proxy                    # run the proxy in the foreground
-cct sandbox-model box-proxy-unit [show|install]  # the systemd user unit
-cct sandbox-model box-allow                    # print the line the human runs
-```
-
-To give a cell the route, you run the printed `cct org set-net` line yourself. It is human-only, and `allow=` replaces the whole list, so include the cell's other entries.
-
-Inside the cell the tool is `cct-box`. The proxy accepts 13 fixed verbs, such as `status`, `items`, `install`, `launch`, `procs`, `kill`, `shot` and `reset`, and refuses anything else.
-
-## Settings
-
-| Setting | Meaning |
-|---|---|
-| `CCT_BOXPROXY_SSH` | `user@host[:port]` of the Windows host, required |
-| `CCT_BOXPROXY_GPU_URL` | GPU state endpoint, required |
-| `CCT_BOXPROXY_ADDR` | loopback `host:port`, default `127.0.0.1:18796` |
-| `CCT_BOXPROXY_KEY` | secret name of the SSH key, default `boxrpc_ssh_key` |
-| `CCT_BOXPROXY_KEY_ALIAS`, `CCT_BOXPROXY_KNOWN_HOSTS` | how the host key is pinned |
-| `CCT_BOXPROXY_LIMIT_<VERB>` | rate limit per verb, as `calls/seconds` |
-| `CCT_BOXPROXY_SESSION_IDLE_S` | idle seconds before a session is dropped, default 1800 |
-
-These are read by the proxy daemon. `cct settings set` refuses them: set them as `Environment=` lines in a drop-in for the unit. See [Configuration](/docs/config/).
-
-## Security notes
-
-This isolation is **not a proof of safety**.
-
-- An unknown installer is checked and first run in a disposable Windows Sandbox VM. A clean report means "nothing alarming", not "clean". A targeted installer can fake it.
-- Windows Firewall does not filter loopback, so a boxed program can reach services on the Windows host's `127.0.0.1`.
-- A boxed program shares the kernel and the desktop with you.
-- A box can be listed as protected in boxd's config, which refuses `reset` for it.
-
-Read `docs/SBIE-ISOLATION.md` before relying on it.
-
-## Questions
-
-### How do I give a cell access to the box host?
-
-Run `cct sandbox-model box-allow`, check the printed `cct org set-net` line, then run it yourself from your own terminal.
-
-### How do I keep the proxy running?
-
-Run `cct sandbox-model box-proxy-unit install`. It writes and enables a systemd user unit and refuses a port that is already taken.
-
-## Related
-
-- [Plugins](/docs/plugins/)
-- [Sandbox cells](/docs/plugins/cells/)
-- [Human gate](/docs/model/human-gate/)
-- [Configuration](/docs/config/)
 
 ---
 
@@ -3657,8 +3507,6 @@ cct sandbox-model [show | usage]
 |---|---|---|
 | `show` (default) | mode, orgs, model and allowlist | core |
 | `usage` | the model key's USD budget | core |
-| `brief`, `template <org>` | download helper brief and template | [fetch](/docs/plugins/fetch/) |
-| `box-proxy`, `box-proxy-unit [show\|install]`, `box-allow` | the Sandboxie proxy and its service | [sbie](/docs/plugins/sbie/) |
 
 A plugin subverb needs that plugin listed in `CCT_PLUGINS`. Who: anyone can read; settings that widen a cell stay behind the [human gate](/docs/model/human-gate/). Guide: [Cells](/docs/plugins/cells/).
 
