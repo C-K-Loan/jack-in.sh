@@ -296,3 +296,9 @@ h2{font-family:var(--brand-font-display);font-weight:700;text-transform:uppercas
 
 #shape .angle-logo{margin:0 0 10px}
 #shape .angle-logo img{display:inline-block;height:30px;width:auto;padding:3px;background:#f4f6f8;border-radius:6px}
+
+.works-sub{margin:18px 0 10px}
+.models-row{margin:0;padding:0;list-style:none}
+.models-row li{display:inline-block;margin:0 12px 10px 0;padding:8px 16px 8px 12px;border:1px solid rgba(138,166,173,.35);border-radius:10px;font:600 18px var(--brand-font-display);color:#8aa6ad}
+.models-row img{display:inline-block;width:24px;height:24px;margin-right:9px;vertical-align:middle;background:#f4f6f8;border-radius:5px;padding:2px}
+.models-row span{vertical-align:middle}
