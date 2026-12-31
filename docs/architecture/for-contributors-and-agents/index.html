@@ -1,0 +1,1236 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-wybrv2cm><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>For contributors and agents | jack-in</title><link rel="canonical" href="https://jack-in.sh/docs/architecture/for-contributors-and-agents/"/><link rel="sitemap" href="/sitemap.xml"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.0"/><meta name="generator" content="Starlight v0.43.2"/><meta property="og:title" content="For contributors and agents"/><meta property="og:type" content="article"/><meta property="og:url" content="https://jack-in.sh/docs/architecture/for-contributors-and-agents/"/><meta property="og:locale" content="en"/><meta property="og:description" content="The whole architecture as plain text, the code map, and the rule that keeps these pages current."/><meta property="og:site_name" content="jack-in"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="The whole architecture as plain text, the code map, and the rule that keeps these pages current."/><script>
+	(() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script><link rel="stylesheet" href="/_astro/print.C9eyqPGL.css" media="print"><link rel="stylesheet" href="/_astro/common.B4Id1xcL.css"><script type="module" src="/_astro/page.C6o8Clg4.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"For contributors and agents","description":"The whole architecture as plain text, the code map, and the rule that keeps these pages current.","url":"https://jack-in.sh/docs/architecture/for-contributors-and-agents/","about":{"@type":"SoftwareApplication","name":"jack-in"}}]}</script></head><body data-astro-cid-wybrv2cm><a class="sl-skip-link" href="#_top" data-astro-cid-3w4ccp7x>Skip to content</a><div class="page sl-flex" data-astro-cid-j2k4wufh><header class="header" data-astro-cid-j2k4wufh><div class="header" data-astro-cid-543brvqi><div class="title-wrapper sl-flex" data-astro-cid-543brvqi><a href="/" class="site-title sl-flex" data-astro-cid-5ttbbztn><img alt="jack-in logo" src="/_astro/logo-mark.CbFje1GW.svg" width="64" height="64" data-astro-cid-5ttbbztn><span translate="no" data-astro-cid-5ttbbztn>jack-in</span></a></div><div class="sl-flex print:hidden" data-astro-cid-543brvqi><site-search data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}" data-astro-cid-ubhsmuoz="true"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" data-astro-cid-ubhsmuoz><svg data-astro-cid-ubhsmuoz="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block" aria-hidden="true" data-astro-cid-ubhsmuoz>Search</span><kbd class="sl-hidden md:sl-flex" style="display: none" data-astro-cid-ubhsmuoz><kbd data-astro-cid-ubhsmuoz>Ctrl</kbd><kbd data-astro-cid-ubhsmuoz>K</kbd></kbd></button><dialog style="padding: 0" aria-label="Search" data-astro-cid-ubhsmuoz><div class="dialog-frame sl-flex" data-astro-cid-ubhsmuoz><button data-close-modal class="sl-flex md:sl-hidden" data-astro-cid-ubhsmuoz>Cancel</button><div class="search-container" data-astro-cid-ubhsmuoz><div id="starlight__search" data-astro-cid-ubhsmuoz></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.DzViRuAi.js"></script></div><div class="sl-hidden md:sl-flex print:hidden right-group" data-astro-cid-543brvqi><div class="sl-flex social-icons" data-astro-cid-543brvqi><nav class="cflair-nav" aria-label="Site"><a href="/plugins/">Plugin Marketplace</a></nav></div><starlight-theme-select data-astro-cid-6ftryx7a="true"><label style="--sl-select-width: 6.25em" data-astro-cid-bx27dspy><span class="sr-only" data-astro-cid-bx27dspy>Select theme</span><span class="icon label-icon" data-astro-cid-bx27dspy><svg class="sl-theme-icon-dark" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-bx27dspy><option value="dark" data-astro-cid-bx27dspy>Dark</option><option value="light" data-astro-cid-bx27dspy>Light</option><option value="auto" selected data-astro-cid-bx27dspy>Auto</option></select><svg class="icon caret" data-astro-cid-bx27dspy="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script><script type="module">var e=`starlight-theme`,t=e=>e===`auto`||e===`dark`||e===`light`?e:`auto`,n=()=>t(typeof localStorage<`u`&&localStorage.getItem(e)),r=()=>matchMedia(`(prefers-color-scheme: light)`).matches?`light`:`dark`;function i(t){document.querySelectorAll(`starlight-theme-select select`).forEach(e=>{e.value=t}),document.documentElement.dataset.theme=t===`auto`?r():t,function(t){typeof localStorage<`u`&&localStorage.setItem(e,t===`light`||t===`dark`?t:``)}(t)}matchMedia(`(prefers-color-scheme: light)`).addEventListener(`change`,()=>{n()===`auto`&&i(`auto`)});var a=class extends HTMLElement{constructor(){super(),i(n()),this.querySelector(`select`)?.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&i(t(e.currentTarget.value))})}};customElements.define(`starlight-theme-select`,a);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script></div></div></header><nav class="sidebar print:hidden" aria-label="Main" data-astro-cid-j2k4wufh><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden" data-astro-cid-3qcpalxw><svg class="open-menu" data-astro-cid-3qcpalxw="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg class="close-menu" data-astro-cid-3qcpalxw="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only" data-astro-cid-3qcpalxw>Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane" data-astro-cid-j2k4wufh="true"><div class="sidebar-content sl-flex" data-astro-cid-j2k4wufh><sl-sidebar-state-persist data-hash="0w2y1ha" data-astro-cid-u3lbzv2c="true"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level" data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Start</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>What jack-in is</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/install/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Install and requirements</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/quickstart/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Quickstart</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/adopting/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Adopting sessions into jack-in</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/whats-new/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>What changed in cct recently</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details open data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Architecture</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/architecture/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Architecture overview</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/structure/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Structure</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/communication/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Communication</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/state-machines/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>State machines</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/data/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Data</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/network/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Network topology</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/reliability/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Reliability</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/architecture/for-contributors-and-agents/" aria-current="page" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>For contributors and agents</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Use</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/spawn-resolve/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Spawn &amp; resolve</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/resume-identity/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Resume &amp; identity</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/send/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Send</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/dashboard/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Local web dashboard and its tabs</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/monitor-reap/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Monitor &amp; reap</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/heartbeat/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Heartbeat</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/swarm-on-the-go/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Your swarm on the go</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/fleets-tags/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Fleets &amp; tags</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/privacy/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Private fleets and transcript backup</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/accounts/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Accounts</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/remote/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Remote &amp; cross-host</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/branch-backup/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Branch &amp; backup</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/picker-top/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Picker &amp; top</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/plugins/cells/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Sandbox cells</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Agent roles</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/agent-roles/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Agent roles</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Agent formations</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/agent-formations/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Agent formations</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Naming agents</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="5"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/agent-naming/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Naming agents</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Skills</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="6"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/skill-hub/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Skill hub</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/skills/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>How agents use cct</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/skill-hill-climb/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Hill-climb skill</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Engines</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="7"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/engines/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Engines</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/claude/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Claude Code</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/codex/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Codex</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/opencode/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>opencode</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/gemini/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Gemini CLI engine (--engine gemini)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/qwen/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Qwen Code engine (--engine qwen)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/goose/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>goose engine (--engine goose)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/aider/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>aider engine (--engine aider)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/crush/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Crush engine (--engine crush)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/vibe/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Mistral Vibe engine (--engine vibe)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/pi/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>pi engine (--engine pi)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/agy/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Antigravity CLI engine (--engine agy)</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/engines/dummy/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Dummy engine</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Plugins</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="8"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/plugins/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Plugin overview</span></a></li><li data-astro-cid-tnreeq6j><a href="/plugins/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Plugin marketplace</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/plugins/writing/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>How to make your plugin</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Commands</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="9"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/reference/cli/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>cct CLI reference: every command</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/spawn/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: spawn and attach commands</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/messaging/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: messaging and reporting commands</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/lifecycle/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: stop, resume, move and archive</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/inspect/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: inspect agents and hosts</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/organize/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: names, fleets, orgs and tasks</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/reference/maintenance/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>CLI reference: maintenance, backup and database</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Distributed and fault model</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="10"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/model/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Distributed and fault model</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/cross-host-fleets/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Cross-host fleets</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/verified-delivery/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Verified delivery</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/sleeping-host-queue/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>The sleeping-host queue</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/recover/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Recover after a crash</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/handoff/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Handoff</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/killguard/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Kill guard</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/model/human-gate/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>The human gate</span></a></li></ul></details></li><li data-astro-cid-tnreeq6j><details data-astro-cid-tnreeq6j><summary data-astro-cid-tnreeq6j><span class="group-label" data-astro-cid-tnreeq6j><span class="large" data-astro-cid-tnreeq6j>Reference</span></span><svg class="caret" data-astro-cid-tnreeq6j="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="11"></sl-sidebar-restore><ul data-astro-cid-tnreeq6j><li data-astro-cid-tnreeq6j><a href="/docs/config/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Config &amp; environment</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/db/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>The central DB</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/versioning/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Versioning &amp; releases</span></a></li><li data-astro-cid-tnreeq6j><a href="/docs/doctor/" data-astro-cid-tnreeq6j><span data-astro-cid-tnreeq6j>Doctor and troubleshooting</span></a></li></ul></details></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex" data-astro-cid-2fx4r2np><div class="social-icons" data-astro-cid-2fx4r2np><nav class="cflair-nav" aria-label="Site"><a href="/plugins/">Plugin Marketplace</a></nav></div><starlight-theme-select data-astro-cid-6ftryx7a="true"><label style="--sl-select-width: 6.25em" data-astro-cid-bx27dspy><span class="sr-only" data-astro-cid-bx27dspy>Select theme</span><span class="icon label-icon" data-astro-cid-bx27dspy><svg class="sl-theme-icon-dark" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg class="sl-theme-icon-light" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg class="sl-theme-icon-auto" data-astro-cid-6ftryx7a="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></span><select autocomplete="off" data-astro-cid-bx27dspy><option value="dark" data-astro-cid-bx27dspy>Dark</option><option value="light" data-astro-cid-bx27dspy>Light</option><option value="auto" selected data-astro-cid-bx27dspy>Auto</option></select><svg class="icon caret" data-astro-cid-bx27dspy="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;" data-astro-cid-zqkcq5mx><path d="M17 9.17a1 1 0 0 0-1.41 0L12 12.71 8.46 9.17a1 1 0 1 0-1.41 1.42l4.24 4.24a1.002 1.002 0 0 0 1.42 0L17 10.59a1.002 1.002 0 0 0 0-1.42Z"/></svg></label></starlight-theme-select><script>(() => {
+		const theme = (typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme'));
+		if (theme) document.querySelectorAll('starlight-theme-select select').forEach((s) => { s.value = theme; });
+	})();</script></div></div></div></sl-sidebar-pane></nav><div class="main-frame" data-astro-cid-j2k4wufh><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex" data-astro-cid-aw5jmeej><aside class="right-sidebar-container print:hidden" data-astro-cid-aw5jmeej><div class="right-sidebar" data-astro-cid-aw5jmeej><div class="lg:sl-hidden" data-astro-cid-rjipmefs><mobile-starlight-toc data-min-h="2" data-max-h="3" data-astro-cid-l6aiwgiv="true"><nav aria-labelledby="starlight__on-this-page--mobile" data-astro-cid-l6aiwgiv><details id="starlight__mobile-toc" data-astro-cid-l6aiwgiv><summary id="starlight__on-this-page--mobile" class="sl-flex" data-astro-cid-l6aiwgiv><span class="toggle sl-flex" data-astro-cid-l6aiwgiv>On this page<svg class="caret" data-astro-cid-l6aiwgiv="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;" data-astro-cid-zqkcq5mx><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current" data-astro-cid-l6aiwgiv></span></summary><div class="dropdown" data-astro-cid-l6aiwgiv><ul class="isMobile" style="--depth: 0;" data-astro-cid-6om76zsg><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#_top" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#the-rule" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>The rule</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#invariants-do-not-break-these-without-a-decision" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Invariants (do not break these without a decision)</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#code-map" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Code map</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#reading-order-for-a-new-contributor" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Reading order for a new contributor</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#every-view-as-text" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Every view as text</span></a><ul class="isMobile" style="--depth: 1;" data-astro-cid-6om76zsg><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#system-context" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>System context</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#containers" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Containers</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#component-layers" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Component layers</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#super-terminal-pty-host" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Super terminal (PTY host)</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#send-path" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Send path</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#remote-send-and-the-net-outbox" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Remote send and the net outbox</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#communication-channels" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Communication channels</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#ping-pong-review-loop" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Ping-pong review loop</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#human-voice-relay-master-comms" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Human, voice relay, master, comms</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#hill-climb-loop" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Hill-climb loop</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#agent-lifecycle" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Agent lifecycle</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#pane-state-from-kernel-truth" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Pane state from kernel truth</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#send-record-and-draft" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Send record and draft</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#card-lifecycle" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Card lifecycle</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#data-stores" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Data stores</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#central-database" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Central database</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#database-schema-log-registry-sessions" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Database schema: log, registry, sessions</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#database-schema-reports-tasks-settings" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Database schema: reports, tasks, settings</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#deployment-and-network" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Deployment and network</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-every-device" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: every device</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-access-by-device" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: access by device</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-ports-and-services" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: ports and services</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#fault-tolerance-and-recovery" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Fault tolerance and recovery</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#gate-and-deploy" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Gate and deploy</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#tech-stack" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Tech stack</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#key-decisions" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Key decisions</span></a></li></ul></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block" data-astro-cid-rjipmefs><div class="sl-container" data-astro-cid-rjipmefs><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul style="--depth: 0;" data-astro-cid-6om76zsg><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#_top" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Overview</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#the-rule" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>The rule</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#invariants-do-not-break-these-without-a-decision" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Invariants (do not break these without a decision)</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#code-map" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Code map</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#reading-order-for-a-new-contributor" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Reading order for a new contributor</span></a></li><li style="--depth: 0;" data-astro-cid-6om76zsg><a href="#every-view-as-text" style="--depth: 0;" data-astro-cid-6om76zsg><span style="--depth: 0;" data-astro-cid-6om76zsg>Every view as text</span></a><ul style="--depth: 1;" data-astro-cid-6om76zsg><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#system-context" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>System context</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#containers" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Containers</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#component-layers" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Component layers</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#super-terminal-pty-host" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Super terminal (PTY host)</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#send-path" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Send path</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#remote-send-and-the-net-outbox" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Remote send and the net outbox</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#communication-channels" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Communication channels</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#ping-pong-review-loop" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Ping-pong review loop</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#human-voice-relay-master-comms" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Human, voice relay, master, comms</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#hill-climb-loop" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Hill-climb loop</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#agent-lifecycle" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Agent lifecycle</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#pane-state-from-kernel-truth" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Pane state from kernel truth</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#send-record-and-draft" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Send record and draft</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#card-lifecycle" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Card lifecycle</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#data-stores" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Data stores</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#central-database" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Central database</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#database-schema-log-registry-sessions" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Database schema: log, registry, sessions</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#database-schema-reports-tasks-settings" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Database schema: reports, tasks, settings</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#deployment-and-network" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Deployment and network</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-every-device" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: every device</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-access-by-device" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: access by device</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#network-topology-ports-and-services" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Network topology: ports and services</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#fault-tolerance-and-recovery" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Fault tolerance and recovery</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#gate-and-deploy" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Gate and deploy</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#tech-stack" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Tech stack</span></a></li><li style="--depth: 1;" data-astro-cid-6om76zsg><a href="#key-decisions" style="--depth: 1;" data-astro-cid-6om76zsg><span style="--depth: 1;" data-astro-cid-6om76zsg>Key decisions</span></a></li></ul></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane" data-astro-cid-aw5jmeej><main data-pagefind-body lang="en" dir="ltr" data-astro-cid-wybrv2cm><div class="content-panel" data-astro-cid-sgakjlps><div class="sl-container" data-astro-cid-sgakjlps><h1 id="_top" data-astro-cid-gntivr54>For contributors and agents</h1></div></div><div class="content-panel" data-astro-cid-sgakjlps><div class="sl-container" data-astro-cid-sgakjlps><div class="sl-markdown-content"><p>This page is the architecture for readers who cannot see the diagrams, and the contract for
+anyone who changes the code. It is plain text on purpose.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="the-rule">The rule</h2><a class="sl-anchor-link" href="#the-rule"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “The rule”</span></a></div>
+<p><strong>Every pull request and every release keeps these pages true.</strong></p>
+<ol>
+<li><code dir="auto">architecture/COMPONENTS.map</code> maps code paths to pages and diagrams.</li>
+<li>If your pull request changes a mapped path, open the mapped page. If it is still true, write
+<code dir="auto">architecture: no change</code> in the pull request. If not, fix the text and the diagram in the
+generator. Text and diagrams come from one source, so you edit one place.</li>
+<li>The gate compares the changed paths with the map. A mapped path changed without its page
+gets the note “architecture docs owed” on the pull request. It does not block a normal merge.</li>
+<li>A release is blocked while any owed page is still open since the last release.</li>
+<li>At every release the generator is run and its output must match what is checked in.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="invariants-do-not-break-these-without-a-decision">Invariants (do not break these without a decision)</h2><a class="sl-anchor-link" href="#invariants-do-not-break-these-without-a-decision"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Invariants (do not break these without a decision)”</span></a></div>
+<ul>
+<li>A send is written to disk before any key is typed, and it always ends with an exit code.</li>
+<li>After Enter, a sender never retypes without proof that the text was discarded.</li>
+<li>Exit code 5 means unconfirmed. Nothing retries on 5.</li>
+<li>Delivery is at most once per send id.</li>
+<li>Exactly one process writes into an agent’s terminal.</li>
+<li>An agent’s terminal always has two holders while the agent is healthy.</li>
+<li>Exactly one verb on one host writes the central database.</li>
+<li>A replica never moves backwards.</li>
+<li>A human’s draft is never overwritten.</li>
+<li>Nothing answers a dialog or a card on the human’s behalf.</li>
+<li>The dashboard never writes a store directly. It calls the command line.</li>
+<li>An app reads only what a contract names.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="code-map">Code map</h2><a class="sl-anchor-link" href="#code-map"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Code map”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>If you touch</th>
+<th>Layer</th>
+<th>Read and update</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">cct/cli.py</code>, <code dir="auto">cct/commands.py</code>, <code dir="auto">cct/mcp.py</code>, <code dir="auto">dash/</code>, <code dir="auto">contracts/</code>, <code dir="auto">pyproject.toml</code></td>
+<td>surfaces, contracts</td>
+<td>Structure</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/ptyhost.py</code>, <code dir="auto">cct/ptyholder.py</code>, <code dir="auto">cct/ptyentry.py</code>, <code dir="auto">cct/tmuxctl.py</code>, <code dir="auto">cct/reattach.py</code></td>
+<td>host substrate</td>
+<td>Structure (the super terminal)</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/messaging.py</code>, <code dir="auto">cct/outbox.py</code>, <code dir="auto">cct/netoutbox.py</code>, <code dir="auto">cct/sendledger.py</code>, <code dir="auto">cct/sendkeys.py</code>, <code dir="auto">cct/remote.py</code>, <code dir="auto">cct/broadcast.py</code>, <code dir="auto">cct/inbox.py</code></td>
+<td>services</td>
+<td>Communication</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/engines.py</code>, <code dir="auto">cct/state.py</code>, <code dir="auto">cct/probes.py</code>, <code dir="auto">cct/lifecycle.py</code>, <code dir="auto">cct/drafts.py</code>, <code dir="auto">cct/ptydraft.py</code>, <code dir="auto">cct/items.py</code>, <code dir="auto">cct/askledger.py</code></td>
+<td>services, adapters</td>
+<td>State machines</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/db*.py</code>, <code dir="auto">cct/schema.py</code>, <code dir="auto">cct/mapping.py</code>, <code dir="auto">cct/journal.py</code>, <code dir="auto">cct/bus.py</code>, <code dir="auto">cct/transcript*.py</code>, <code dir="auto">cct/jsonio.py</code></td>
+<td>stores</td>
+<td>Data</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/remote.py</code>, <code dir="auto">cct/sshlink.py</code>, <code dir="auto">cct/cluster.py</code>, <code dir="auto">cct/machines.py</code>, <code dir="auto">dash/srv/listen.py</code>, <code dir="auto">dash/peeruid.py</code>, <code dir="auto">cct/daemon.py</code></td>
+<td>substrate, surfaces</td>
+<td>Network topology</td>
+</tr>
+<tr>
+<td><code dir="auto">cct/recover.py</code>, <code dir="auto">cct/autorevive.py</code>, <code dir="auto">cct/monitor.py</code>, <code dir="auto">cct/reaper.py</code>, <code dir="auto">cct/ttl.py</code>, <code dir="auto">cct/rollout.py</code>, <code dir="auto">Makefile</code>, <code dir="auto">_scripts/gate.sh</code>, <code dir="auto">formal/</code></td>
+<td>services, process</td>
+<td>Reliability</td>
+</tr>
+<tr>
+<td>a new engine in <code dir="auto">cct/engines.py</code></td>
+<td>adapters</td>
+<td>Structure (tech stack count), State machines</td>
+</tr>
+<tr>
+<td>any new table, column or index</td>
+<td>stores</td>
+<td>Data (database tables)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="reading-order-for-a-new-contributor">Reading order for a new contributor</h2><a class="sl-anchor-link" href="#reading-order-for-a-new-contributor"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Reading order for a new contributor”</span></a></div>
+<ol>
+<li>Overview: goals and the nine decisions.</li>
+<li>Structure: what runs and how the code is layered.</li>
+<li>Communication: the send path. Most bugs that matter live here.</li>
+<li>The page for the area you are about to change.</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="every-view-as-text">Every view as text</h2><a class="sl-anchor-link" href="#every-view-as-text"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Every view as text”</span></a></div>
+<p>Generated from the same source as the diagrams, so the two cannot disagree.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="system-context">System context</h3><a class="sl-anchor-link" href="#system-context"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “System context”</span></a></div>
+<p>One human, many agents, several machines. jack-in sits between them and owns naming, delivery and supervision; it never calls a model itself.</p>
+<ul>
+<li>The human only meets surfaces; agents only meet the CLI and MCP tools.</li>
+<li>Engines are other vendors’ CLIs. cct drives them through their terminal and reads their transcripts.</li>
+<li>Hosts are peers: there is no cct network server, ssh is the whole transport.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>Human operator -&gt; Human surfaces: reads and answers</li>
+<li>Human surfaces -&gt; jack-in  (command: cct): CLI · HTTP API · SSE</li>
+<li>Apps on contracts -&gt; jack-in  (command: cct): read contracts</li>
+<li>jack-in  (command: cct) &lt;-&gt; Agent engines: in: typed messages out: MCP tools + CLI</li>
+<li>jack-in  (command: cct) -&gt; Operating system: panes, sockets, files</li>
+<li>jack-in  (command: cct) &lt;-&gt; Other hosts: plain ssh: cct <same args></li>
+<li>Agent engines -&gt; Model providers: HTTPS</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="containers">Containers</h3><a class="sl-anchor-link" href="#containers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Containers”</span></a></div>
+<p>Every host runs the same small set of processes. Only one thing is special: one host holds the writable central database.</p>
+<ul>
+<li>No resident server is required: verbs are short-lived processes over files and locks.</li>
+<li>The dashboard never imports engine code. It reads stores and calls the CLI to write.</li>
+<li>Queues decouple every cross-host write from the link being up.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>Clients -&gt; Dashboard server</li>
+<li>Dashboard server -&gt; cct CLI</li>
+<li>MCP server -&gt; cct CLI</li>
+<li>cct CLI -&gt; Engine core (library)</li>
+<li>Monitor + timers -&gt; cct daemon</li>
+<li>cct daemon -&gt; Engine core (library)</li>
+<li>Engine core (library) -&gt; tmux server: hosts</li>
+<li>Engine core (library) -&gt; File stores</li>
+<li>Engine core (library) -&gt; DB replica</li>
+<li>Engine core (library) -&gt; Queues</li>
+<li>tmux server -&gt; PTY host: pane</li>
+<li>PTY host -&gt; Agent engine</li>
+<li>Agent engine -&gt; Transcripts</li>
+<li>Queues -&gt; cct db apply: ssh</li>
+<li>cct db apply -&gt; Central DB</li>
+<li>Central DB -&gt; DB replica: pull</li>
+</ul>
+<p>The dashboard and the MCP server write by running the <code dir="auto">cct</code> command, never by importing engine code.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="component-layers">Component layers</h3><a class="sl-anchor-link" href="#component-layers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Component layers”</span></a></div>
+<p>Five layers and one published boundary. A surface never touches a store directly, and an app never reads anything a contract does not name.</p>
+<ul>
+<li>Surfaces are thin: the MCP server and the dashboard both shell out to the CLI for writes.</li>
+<li>Adapters hold every engine-specific fact, so a new engine is one table entry.</li>
+<li>Stores are plain files first; the central DB is an opt-in layer above them.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>1  Surfaces -&gt; 2  Services</li>
+<li>2  Services -&gt; 3  Engine adapters</li>
+<li>3  Engine adapters -&gt; 4  Host substrate</li>
+<li>4  Host substrate -&gt; 5  Stores</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="super-terminal-pty-host">Super terminal (PTY host)</h3><a class="sl-anchor-link" href="#super-terminal-pty-host"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Super terminal (PTY host)”</span></a></div>
+<p>cct owns the agent’s terminal. Two processes always hold it, so no single crash can close it, and exactly one process writes into it, so an injected message is atomic.</p>
+<ul>
+<li>The face is the complex part and is allowed to crash. The holder is about 150 lines and does almost nothing.</li>
+<li>A launch token stops a new launch from attaching to an old engine.</li>
+<li>A receipt proves bytes went in. Only the transcript proves a turn started.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>tmux pane -&gt; FACE: stdin / stdout</li>
+<li>cct send -&gt; FACE: unix socket, JSON lines</li>
+<li>HOLDER -&gt; FACE</li>
+<li>FACE -&gt; inner PTY master: dup</li>
+<li>HOLDER -&gt; inner PTY master: owns</li>
+<li>inner PTY master -&gt; ENGINE: controlling tty</li>
+<li>HOLDER -&gt; ENGINE: fork + wait</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>What dies</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Face</td>
+<td>The engine lives, same process. The holder respawns the face and replays the buffer (at most 5 times in 60 s).</td>
+</tr>
+<tr>
+<td>Holder</td>
+<td>The engine lives through the face’s copy. The face starts a new holder.</td>
+</tr>
+<tr>
+<td>tmux</td>
+<td>The holder keeps the engine as an orphan for 1 h. A new pane re-attaches, without a second resume.</td>
+</tr>
+<tr>
+<td>Face and holder</td>
+<td>The engine dies. The conversation is on disk and is resumed by id.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="send-path">Send path</h3><a class="sl-anchor-link" href="#send-path"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Send path”</span></a></div>
+<p>A send is journaled before a single key is typed and confirmed from the target’s own transcript afterwards. The exit code says exactly which of the two happened.</p>
+<ul>
+<li>rc 5 means typed but unconfirmed: never resend, a retry would duplicate it.</li>
+<li>After Enter the sender only re-verifies. It retypes only after a proven discard.</li>
+<li>Three carriers in order of preference: PTY pen, engine socket, tmux keystrokes.</li>
+</ul>
+<p>Participants: Sender / agent or human, cct send / messaging, Outbox + ledger / files, Carrier / PTY face or tmux, Target engine, Transcript / JSONL.</p>
+<ol>
+<li>Sender / agent or human -&gt; cct send / messaging: cct send name “msg”</li>
+<li>cct send / messaging: gate body, resolve name, add [from] prefix</li>
+<li>cct send / messaging -&gt; Outbox + ledger / files: open row (fsync) + ledger record</li>
+<li>cct send / messaging -&gt; Carrier / PTY face or tmux: settle: classify pane state
+<ul>
+<li>note: dialog, cap, login, dead pane: refuse now (rc 2, 4, 3)</li>
+</ul>
+</li>
+<li>cct send / messaging: FIFO ticket; replay older rows first</li>
+<li>cct send / messaging -&gt; Carrier / PTY face or tmux: inject: paste the payload
+<ul>
+<li>note: human draft in the box: stash it (PTY) or refuse (rc 6)</li>
+</ul>
+</li>
+<li>Carrier / PTY face or tmux -&gt; Target engine: bytes into the input box</li>
+<li>cct send / messaging -&gt; Outbox + ledger / files: mark entered</li>
+<li>cct send / messaging -&gt; Carrier / PTY face or tmux: check the input line, then Enter</li>
+<li>Carrier / PTY face or tmux -&gt; cct send / messaging: receipt: written, echo, submitted</li>
+<li>Target engine -&gt; Transcript / JSONL: turn starts: user row appended</li>
+<li>cct send / messaging -&gt; Transcript / JSONL: verify: did the payload run?</li>
+<li>cct send / messaging -&gt; Outbox + ledger / files: close row + bus row</li>
+<li>cct send / messaging -&gt; Sender / agent or human: rc 0 delivered · 5 unconfirmed · 3 not delivered</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="remote-send-and-the-net-outbox">Remote send and the net outbox</h3><a class="sl-anchor-link" href="#remote-send-and-the-net-outbox"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Remote send and the net outbox”</span></a></div>
+<p>Across hosts the transport is one ssh command. A per-host queue on the sender makes a dead link a delay, not a loss, and ids make a retry safe.</p>
+<ul>
+<li>Order is first-in first-out per target, with one drainer per host.</li>
+<li>The guarantee is at most once per id plus an honest exit code, not exactly once.</li>
+<li>Only a connection failure keeps a row pending. A refusal is final and reported.</li>
+</ul>
+<p>Participants: Sender / cct send, Net outbox / sender host, ssh link, Receiver / cct send, Claim + seen / receiver host, Target agent.</p>
+<ol>
+<li>Sender / cct send: route: name to host (a local name always wins)</li>
+<li>Sender / cct send -&gt; Net outbox / sender host: queue row (fsync) with a send id</li>
+<li>Sender / cct send -&gt; Net outbox / sender host: drain older rows for this target first</li>
+<li>Sender / cct send -&gt; Receiver / cct send: ssh <host> cct send, carrying the send id</li>
+<li>Receiver / cct send -&gt; Claim + seen / receiver host: claim the id</li>
+<li>Receiver / cct send -&gt; Target agent: local send path (previous diagram)</li>
+<li>Receiver / cct send -&gt; Sender / cct send: exit code back over ssh</li>
+<li>Sender / cct send -&gt; Net outbox / sender host: close row</li>
+</ol>
+<p>Branch: <strong>link down</strong></p>
+<ol start="9">
+<li>Sender / cct send -&gt; ssh link: ssh fails to connect</li>
+<li>Sender / cct send -&gt; Net outbox / sender host: row stays pending; caller gets rc 9 queued</li>
+<li>Net outbox / sender host -&gt; Receiver / cct send: retry with backoff; drain in order when the link is back</li>
+<li>Claim + seen / receiver host -&gt; Receiver / cct send: duplicate id: answered from seen, never retyped</li>
+</ol>
+<p>Branch: <strong>receiver died mid-delivery</strong></p>
+<ol start="13">
+<li>Receiver / cct send -&gt; Sender / cct send: rc 5 unconfirmed; not retyped (at most once)</li>
+</ol>
+<ul>
+<li>note: after 24 h a pending row fails and the sender is told</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="communication-channels">Communication channels</h3><a class="sl-anchor-link" href="#communication-channels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Communication channels”</span></a></div>
+<p>Ten channels carry everything. Each has one carrier and one stated guarantee, so nobody has to guess whether something arrived.</p>
+<ul>
+<li>Agents never reach the human through terminal text. They use items, cards and the report.</li>
+<li>A long body travels as a file pointer, not as pasted text.</li>
+<li>Every channel ends in the same send path, so there is one place to make delivery right.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>From, to</th>
+<th>Carrier</th>
+<th>Guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message</td>
+<td>agent to agent</td>
+<td>cct send into the target’s terminal</td>
+<td>journaled, verified from the transcript, exit code</td>
+</tr>
+<tr>
+<td>Remote message</td>
+<td>agent to agent on another host</td>
+<td>ssh + net outbox</td>
+<td>queued, in order, at most once per id</td>
+</tr>
+<tr>
+<td>Broadcast</td>
+<td>manager to a fleet</td>
+<td>one send per member</td>
+<td>one outcome per member</td>
+</tr>
+<tr>
+<td>Parked mail</td>
+<td>anyone to a sleeping agent</td>
+<td>on-wake inbox</td>
+<td>delivered in order at the next wake</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>agent to everyone</td>
+<td>status record</td>
+<td>one record per agent, flagged when stale</td>
+</tr>
+<tr>
+<td>Ask, review, blocker</td>
+<td>agent to human</td>
+<td>inbox item</td>
+<td>owner, state, answer routed back</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>human to agent</td>
+<td>dashboard, then cct send</td>
+<td>same as a message</td>
+</tr>
+<tr>
+<td>Fleet report</td>
+<td>manager to human</td>
+<td>report record</td>
+<td>rebuilt from live state at every publish</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td>human to master and back</td>
+<td>voice relay, words stored by index</td>
+<td>verbatim, fetched by index, never paraphrased</td>
+</tr>
+<tr>
+<td>Heartbeat</td>
+<td>timer to manager</td>
+<td>a tagged message</td>
+<td>nudge when unanswered</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="ping-pong-review-loop">Ping-pong review loop</h3><a class="sl-anchor-link" href="#ping-pong-review-loop"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Ping-pong review loop”</span></a></div>
+<p>A change bounces between its author and an independent reviewer until the reviewer says GO. Only then does the gate freeze the commit and decide.</p>
+<ul>
+<li>Author and reviewer are different agents with separate context, so a review is a real second read.</li>
+<li>Each round is one message that points at a file: the diff, the delta or the verdict.</li>
+<li>A GO names a commit. A push after it needs a new GO.</li>
+</ul>
+<p>Participants: Master / or architect, Dev / own worktree, Reviewer / independent, Gate / frozen commit, Production / every host.</p>
+<ol>
+<li>Master / or architect -&gt; Dev / own worktree: brief: one unit, scope, who reviews</li>
+<li>Dev / own worktree: build; pre-push check stamps the commit</li>
+<li>Dev / own worktree -&gt; Reviewer / independent: ping: review this (pointer to the diff)</li>
+<li>Reviewer / independent -&gt; Dev / own worktree: pong: findings, as a verdict file</li>
+<li>Dev / own worktree -&gt; Reviewer / independent: ping: fix + delta diff only</li>
+<li>Reviewer / independent -&gt; Dev / own worktree: pong: GO, bound to the head commit
+<ul>
+<li>note: rounds repeat until GO; one send per round, never a chat</li>
+</ul>
+</li>
+<li>Dev / own worktree -&gt; Gate / frozen commit: queue the reviewed commit</li>
+<li>Gate / frozen commit: freeze the commit, run the full check</li>
+</ol>
+<p>Branch: <strong>red</strong></p>
+<ol start="9">
+<li>Gate / frozen commit -&gt; Dev / own worktree: verdict + log; back to the ping-pong</li>
+</ol>
+<p>Branch: <strong>green</strong></p>
+<ol start="10">
+<li>Gate / frozen commit -&gt; Master / or architect: commit is ready to ship</li>
+<li>Master / or architect -&gt; Production / every host: deploy; reload idle panes one at a time</li>
+<li>Master / or architect -&gt; Dev / own worktree: train landed</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="human-voice-relay-master-comms">Human, voice relay, master, comms</h3><a class="sl-anchor-link" href="#human-voice-relay-master-comms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Human, voice relay, master, comms”</span></a></div>
+<p>The human speaks and presses yes or no. Everything between is relayed word for word downward and filtered upward, so the master is not the bottleneck.</p>
+<ul>
+<li>Downward nothing is paraphrased: an order carries an index, and the worker fetches the original words.</li>
+<li>Upward everything is filtered: routine lines stop at the comms assistant.</li>
+<li>A decision is always a typed item, never terminal text. No answer means nothing happens.</li>
+</ul>
+<p>Participants: Human, Voice relay, Master, Comms assistant, Worker agent, Inbox / items.</p>
+<ol>
+<li>Human -&gt; Voice relay: speaks an order</li>
+<li>Voice relay -&gt; Master: verbatim relay, with its message index</li>
+<li>Master -&gt; Worker agent: brief: a pointer plus the index</li>
+<li>Worker agent -&gt; Voice relay: fetch the exact words by index
+<ul>
+<li>note: the worker reads the human’s own words, not a summary of them</li>
+</ul>
+</li>
+<li>Worker agent -&gt; Comms assistant: status lines: done, no action, FYI</li>
+<li>Comms assistant -&gt; Master: digest: only what needs a decision</li>
+<li>Worker agent -&gt; Master: direct: decisions, deploys, blockers, security</li>
+</ol>
+<p>Branch: <strong>a decision is needed</strong></p>
+<ol start="8">
+<li>Worker agent -&gt; Inbox / items: item: what, why, what yes does, what no does</li>
+<li>Human -&gt; Inbox / items: one press: yes or no</li>
+<li>Inbox / items -&gt; Worker agent: answer, as a normal message</li>
+</ol>
+<p>Branch: <strong>result</strong></p>
+<ol start="11">
+<li>Worker agent -&gt; Voice relay: one short line</li>
+<li>Voice relay -&gt; Human: speaks it and lists it</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="hill-climb-loop">Hill-climb loop</h3><a class="sl-anchor-link" href="#hill-climb-loop"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hill-climb loop”</span></a></div>
+<p>A change counts only after a fresh agent, who sees the diff and the logs but not the optimizer’s reasoning, fails to prove it was gamed.</p>
+<ul>
+<li>The bench is frozen before optimizing starts; a bench edit during the climb is itself a finding.</li>
+<li>The adoption rule is written down before the confirmation run, so the result cannot bend it.</li>
+<li>The detector gets diffs and logs only, so it cannot inherit the optimizer’s blind spots.</li>
+</ul>
+<p>Participants: Owner, Sub-manager / runs the loop, Optimizer, Bench worker / frozen bench, Fresh detector / no shared context, Ledger / scoreboard.</p>
+<ol>
+<li>Owner -&gt; Sub-manager / runs the loop: schedule, budget, rulings</li>
+<li>Sub-manager / runs the loop -&gt; Ledger / scoreboard: baseline row; the bench is frozen from here</li>
+<li>Sub-manager / runs the loop -&gt; Optimizer: brief + ledger + charter</li>
+<li>Optimizer -&gt; Sub-manager / runs the loop: lettered changes, handoff file</li>
+<li>Sub-manager / runs the loop -&gt; Bench worker / frozen bench: screen run: one seed, base and candidate interleaved</li>
+<li>Sub-manager / runs the loop -&gt; Fresh detector / no shared context: diff ranges + logs only, never the optimizer’s reasoning</li>
+<li>Fresh detector / no shared context -&gt; Sub-manager / runs the loop: one verdict per change: pass, keep with disclosure, revert</li>
+<li>Bench worker / frozen bench -&gt; Sub-manager / runs the loop: screen scorecard</li>
+<li>Sub-manager / runs the loop -&gt; Ledger / scoreboard: write the adoption rule before the confirmation run</li>
+<li>Sub-manager / runs the loop -&gt; Bench worker / frozen bench: confirmation run</li>
+<li>Bench worker / frozen bench -&gt; Sub-manager / runs the loop: pooled scorecard</li>
+<li>Sub-manager / runs the loop -&gt; Owner: summary: gate result, detector verdict, disclosures</li>
+<li>Owner -&gt; Sub-manager / runs the loop: ruling</li>
+</ol>
+<ul>
+<li>note: optimizer and detector never talk to each other</li>
+</ul>
+<ol start="14">
+<li>Sub-manager / runs the loop -&gt; Optimizer: next target, or undo with the detector’s evidence</li>
+</ol>
+<div class="sl-heading-wrapper level-h3"><h3 id="agent-lifecycle">Agent lifecycle</h3><a class="sl-anchor-link" href="#agent-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Agent lifecycle”</span></a></div>
+<p>An agent is a name bound to a conversation id. The process may come and go; the name and the conversation stay.</p>
+<ul>
+<li>A send to a dormant agent wakes it, or parks the message for its next wake.</li>
+<li>Red states refuse sends with a specific exit code. cct never answers a dialog for the human.</li>
+<li>Kill keeps the mapping. Restart resumes the same conversation.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>dormant &lt;-&gt; archived: archive</li>
+<li>dormant -&gt; booting: cct <name> · send · recover</li>
+<li>dead-pane -&gt; booting: restart</li>
+<li>booting -&gt; idle: prompt seen</li>
+<li>idle &lt;-&gt; input_busy</li>
+<li>idle &lt;-&gt; cooking: message in ↓ turn ends ↑</li>
+<li>idle -&gt; dormant: kill · exit · reaper</li>
+<li>cooking -&gt; dead-pane: crash</li>
+<li>cooking -&gt; usage_capped: limit</li>
+<li>cooking &lt;-&gt; blocked: asks ↓ answered ↑</li>
+<li>cooking -&gt; needs_login: auth lost</li>
+<li>blocked -&gt; wedged: &gt; 10 min</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="pane-state-from-kernel-truth">Pane state from kernel truth</h3><a class="sl-anchor-link" href="#pane-state-from-kernel-truth"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Pane state from kernel truth”</span></a></div>
+<p>Busy or idle is decided from signals an engine cannot fake: its process, its sockets and its children. Screen text is only the tiebreaker.</p>
+<ul>
+<li>UNKNOWN is a real state. A missing probe never becomes a guess of READY.</li>
+<li>The graph is a pure function, so it is model-checked and table-tested edge by edge.</li>
+<li>Promotion to the live classifier is gated on the measured disagreement rate.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>SPAWN -&gt; BOOTING</li>
+<li>BOOTING -&gt; READY: prompt</li>
+<li>READY &lt;-&gt; DRAFTING: draft</li>
+<li>SETTLING -&gt; READY: quiet 1.5 s</li>
+<li>BOOTING -&gt; THINKING: 2 busy ticks</li>
+<li>READY -&gt; THINKING: net</li>
+<li>READY -&gt; TOOLING: work only</li>
+<li>THINKING &lt;-&gt; TOOLING</li>
+<li>TOOLING -&gt; SETTLING: 2 idle ticks</li>
+</ul>
+<p>The probes, which an engine cannot fake:</p>
+<ul>
+<li><code dir="auto">alive</code>: the process exists</li>
+<li><code dir="auto">net</code>: an outbound connection is open</li>
+<li><code dir="auto">work</code>: a child is running or CPU time grew</li>
+<li><code dir="auto">out_quiet</code>: seconds since the last output</li>
+<li><code dir="auto">tail</code>: prompt, dialog, login or cap seen on screen</li>
+<li><code dir="auto">draft</code>: human text in the input box</li>
+</ul>
+<p>The graph is a pure function <code dir="auto">step(machine, observation, now)</code>: no I/O and no clock, so every edge is a table test.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="send-record-and-draft">Send record and draft</h3><a class="sl-anchor-link" href="#send-record-and-draft"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Send record and draft”</span></a></div>
+<p>A send record only moves forward and always ends with an exit code. A human’s half-typed text is saved, moved aside and put back.</p>
+<ul>
+<li>A crashed sender leaves an open or entered row; the next send replays or re-verifies it.</li>
+<li>An entered row is never blindly retyped: the transcript is checked first.</li>
+<li>On tmux, text is cleared only when it is proven to be cct’s own.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>queued -&gt; open</li>
+<li>open -&gt; entered</li>
+<li>entered -&gt; closed</li>
+<li>closed -&gt; done</li>
+<li>entered -&gt; confirmed</li>
+<li>entered -&gt; queued</li>
+<li>entered -&gt; held: verify</li>
+<li>entered -&gt; popped / unknown</li>
+<li>entered -&gt; removed</li>
+<li>capture -&gt; clearing</li>
+<li>clearing -&gt; sending</li>
+<li>sending -&gt; restoring</li>
+<li>restoring -&gt; releasing</li>
+<li>clearing -&gt; recover</li>
+<li>sending -&gt; recover: failure</li>
+<li>recover -&gt; restoring</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="card-lifecycle">Card lifecycle</h3><a class="sl-anchor-link" href="#card-lifecycle"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Card lifecycle”</span></a></div>
+<p>Agents reach the human through typed items, not terminal text. Each one has an owner, a state and a route back to the agent that asked.</p>
+<ul>
+<li>Only the human can write an answer; the poster can only close its own item.</li>
+<li>The agent that asked does the work after a yes. A card never needs a keyboard.</li>
+<li>Cards are archived, never deleted, so every decision stays auditable.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>open -&gt; answered: answer</li>
+<li>answered -&gt; done: agent acts</li>
+<li>open -&gt; done: withdrawn or obsolete</li>
+<li>open &lt;-&gt; snoozed</li>
+<li>open -&gt; dismissed / gone: agent retired</li>
+<li>open -&gt; pending: press</li>
+<li>pending -&gt; answered: window ends</li>
+<li>pending -&gt; open: undo</li>
+<li>open &lt;-&gt; held</li>
+<li>open -&gt; withdrawn</li>
+<li>open -&gt; replaced</li>
+<li>open -&gt; stale: after 24 h the owner is asked once</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="data-stores">Data stores</h3><a class="sl-anchor-link" href="#data-stores"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Data stores”</span></a></div>
+<p>Plain files are the source of truth on each host; one SQLite database is the source of truth for what the whole fleet must agree on.</p>
+<ul>
+<li>Every file write is lock, temp file, fsync, rename. A reader never sees half a record.</li>
+<li>A record from a newer schema is refused, not misread.</li>
+<li>cct never writes an engine’s transcript. It reads it like any other tool.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Technology</th>
+<th>Holds</th>
+<th>Written by</th>
+<th>Durability rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session mappings</td>
+<td>JSON per name + per id</td>
+<td>name, engine, conversation id, host</td>
+<td>lifecycle verbs</td>
+<td>write-ahead journal, then atomic replace</td>
+</tr>
+<tr>
+<td>Message bus</td>
+<td>append-only JSONL</td>
+<td>one row per send, rotated</td>
+<td>every send</td>
+<td>append under a file lock</td>
+</tr>
+<tr>
+<td>Send journal</td>
+<td>JSONL per target</td>
+<td>open and entered sends</td>
+<td>the sender</td>
+<td>open row is fsynced before typing</td>
+</tr>
+<tr>
+<td>Send ledger</td>
+<td>JSON per send id</td>
+<td>state and exit code of a send</td>
+<td>the sender</td>
+<td>atomic write, 14-day archive</td>
+</tr>
+<tr>
+<td>Net outbox</td>
+<td>JSONL per host</td>
+<td>sends waiting for a host</td>
+<td>the sender</td>
+<td>fsync, FIFO per target, 24 h expiry</td>
+</tr>
+<tr>
+<td>Status + tasks</td>
+<td>JSON per session</td>
+<td>declared state, task, questions</td>
+<td>the agent itself</td>
+<td>local first, mirrored to the DB</td>
+</tr>
+<tr>
+<td>Inbox items</td>
+<td>JSON per item</td>
+<td>asks, reviews, blockers, answers</td>
+<td>agents and the human</td>
+<td>atomic write; answer only by human</td>
+</tr>
+<tr>
+<td>Central DB</td>
+<td>SQLite (WAL) on one host</td>
+<td>orgs, fleets, reports, status, bus, mappings</td>
+<td>one apply verb</td>
+<td>single writer, op ids, stream backup</td>
+</tr>
+<tr>
+<td>DB replica</td>
+<td>SQLite, read-only</td>
+<td>full copy on every host</td>
+<td>pull</td>
+<td>installed only after hash + integrity check</td>
+</tr>
+<tr>
+<td>DB write queue</td>
+<td>JSONL per store</td>
+<td>ops not yet applied</td>
+<td>any verb that writes</td>
+<td>open, sent, close; a redo log</td>
+</tr>
+<tr>
+<td>Transcripts</td>
+<td>engine’s own JSONL</td>
+<td>the conversation itself</td>
+<td>the engine only</td>
+<td>append-only backup, tail shipping</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="central-database">Central database</h3><a class="sl-anchor-link" href="#central-database"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Central database”</span></a></div>
+<p>One writer, many readers. A write is either applied on the primary or recorded as not applied; it is never unknown.</p>
+<ul>
+<li>Reads never touch the network. Staleness is a number that is shown, never a wait.</li>
+<li>Every op carries an id the primary remembers, so a retry asks instead of guessing.</li>
+<li>Status and bus rows are written locally first and never wait for the primary.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>A verb that writes -&gt; DB write queue: journal the op</li>
+<li>Drainer -&gt; DB write queue: ships pending rows</li>
+<li>Readers -&gt; Replica: local read</li>
+<li>DB write queue &lt;-&gt; cct db apply: ssh: ops out, verdict back</li>
+<li>cct db apply -&gt; ops log</li>
+<li>cct db apply -&gt; Central DB</li>
+<li>Central DB -&gt; Stream backup</li>
+<li>Central DB -&gt; Replica: pull: changed rows or a snapshot</li>
+</ul>
+<p>Guards on the primary:</p>
+<ul>
+<li>The sequence number must never go backwards.</li>
+<li>The validator and the database constraints decide, not the client.</li>
+<li>A second writable copy is flagged loudly.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="database-schema-log-registry-sessions">Database schema: log, registry, sessions</h3><a class="sl-anchor-link" href="#database-schema-log-registry-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Database schema: log, registry, sessions”</span></a></div>
+<p>One SQLite schema, the same on the primary and on every replica. The ops table is the spine: every other row points at the operation that wrote it.</p>
+<ul>
+<li>
+<p>An active name is unique across the fleet; an engine conversation id is unique per host.</p>
+</li>
+<li>
+<p>Constraints sit in the database, so a bad write is refused on the primary whatever the client thought.</p>
+</li>
+<li>
+<p>Messages (bus), mappings and status are written locally first and mirrored here through the queue.</p>
+</li>
+<li>
+<p><code dir="auto">ops</code>: PK seq  (autoincrement), UQ op_id, store, op, args  (JSON), writer, host, writer_t, applied_at, outcome, detail</p>
+</li>
+<li>
+<p><code dir="auto">mappings</code>: PK cct_uuid, UQ name  (when active), host, fleet, engine, UQ engine_uuid  (per host), archived, body  (JSON), FK seq, journal_op</p>
+</li>
+<li>
+<p><code dir="auto">agent_status</code>: PK ident, identifier, session_name, state, writer_host, writer_t, applied_at, deleted, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">bus</code>: PK seq  (FK ops), host, source, offset, sender, recipient, kind, project, body  (JSON)</p>
+</li>
+<li>
+<p><code dir="auto">transcripts</code>: PK host, PK engine, PK local_path, engine_uuid, owner, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">meta</code>: PK key, value</p>
+</li>
+<li>
+<p><code dir="auto">org_fleets</code>: PK fleet, FK org, pos, parent, kind</p>
+</li>
+<li>
+<p><code dir="auto">orgs</code>: PK org, UQ org_key, mission, folder, pos</p>
+</li>
+<li>
+<p><code dir="auto">org_agent_prefixes</code>: PK prefix, FK org, pos</p>
+</li>
+<li>
+<p><code dir="auto">hidden</code>: PK kind, PK pattern, pos</p>
+</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>mappings -&gt; ops: seq</li>
+<li>bus -&gt; ops: seq</li>
+<li>org_fleets -&gt; orgs: org</li>
+<li>org_agent_prefixes -&gt; orgs: org</li>
+</ul>
+<p>One pattern for every table:</p>
+<ul>
+<li><code dir="auto">ops</code> is the log: one row per accepted write, in order.</li>
+<li>Each data row carries the <code dir="auto">seq</code> of the op that wrote it.</li>
+<li><code dir="auto">body</code> holds the full JSON record. The other columns are checked copies of its fields, kept for indexes.</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="database-schema-reports-tasks-settings">Database schema: reports, tasks, settings</h3><a class="sl-anchor-link" href="#database-schema-reports-tasks-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Database schema: reports, tasks, settings”</span></a></div>
+<p>The working data of a fleet. Whatever the table, one verb on one host applies the write, and every other reader opens a read-only copy.</p>
+<ul>
+<li>
+<p>A table is used only when its store is switched on; until then the files are the truth.</p>
+</li>
+<li>
+<p>Document tables hold one whole JSON document, so a legacy file can move in before it is split into rows.</p>
+</li>
+<li>
+<p>The dashboard owns no tables. It reads the replica and the host’s files, read-only.</p>
+</li>
+<li>
+<p><code dir="auto">fleet_reports</code>: PK fleet, manager, host, ts, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">tasks</code>: PK id, UQ project + num, org, fleet, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">projects</code>: PK name, org, fleet, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">fleet_report_history</code>: PK seq  (FK ops), fleet, manager, host, ts, body  (JSON)</p>
+</li>
+<li>
+<p><code dir="auto">task_documents</code>: PK project, next, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">projects_document</code>: PK singleton, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">settings</code>: PK scope_kind, PK scope, PK key, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">settings_document</code>: PK singleton, body  (JSON), FK seq</p>
+</li>
+<li>
+<p><code dir="auto">small_receipts</code>: PK seq  (FK ops), body  (JSON)</p>
+</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>fleet_report_history -&gt; fleet_reports: history of</li>
+<li>task_documents -&gt; tasks: numbering for</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="deployment-and-network">Deployment and network</h3><a class="sl-anchor-link" href="#deployment-and-network"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Deployment and network”</span></a></div>
+<p>Hosts are peers joined by ssh. Each one keeps working alone; when a link returns, the queues drain in order.</p>
+<ul>
+<li>Nothing binds to all interfaces. Local IPC is unix sockets with owner-only permissions and a peer check.</li>
+<li>A host is declared in one hosts file; an unknown host is refused before any ssh.</li>
+<li>Hosts that disagree on the contract version refuse to talk instead of guessing.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>primary host &lt;-&gt; worker host: ssh</li>
+<li>worker host &lt;-&gt; laptop: ssh</li>
+<li>primary host &lt;-&gt; laptop: ssh, shared connection kept 10 min</li>
+<li>Phone · tablet · browser -&gt; worker host: private address only</li>
+<li>laptop -&gt; Model providers: HTTPS, from every host</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="network-topology-every-device">Network topology: every device</h3><a class="sl-anchor-link" href="#network-topology-every-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Network topology: every device”</span></a></div>
+<p>Every device joins one private network. The address of a host is the same at home, on public Wi-Fi and on mobile data, so nothing changes when you leave the house.</p>
+<ul>
+<li>No jack-in port faces the internet. Away from home, the only way in is the private network.</li>
+<li>Devices talk to a dashboard. Only hosts talk to agents, with cct send.</li>
+<li>Hosts reach each other with ssh over the same private network.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>Phone -&gt; Tailscale: your private network: HTTP</li>
+<li>Laptop -&gt; Tailscale: your private network: HTTP + ssh</li>
+<li>Tablet or TV -&gt; Tailscale: your private network: HTTP</li>
+<li>Desk screens -&gt; Tailscale: your private network: HTTP</li>
+<li>Tailscale: your private network -&gt; primary host</li>
+<li>Tailscale: your private network -&gt; worker host</li>
+<li>primary host &lt;-&gt; worker host: ssh</li>
+<li>primary host -&gt; Agents (named sessions): cct send</li>
+<li>worker host -&gt; Agents (named sessions): cct send</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="network-topology-access-by-device">Network topology: access by device</h3><a class="sl-anchor-link" href="#network-topology-access-by-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Network topology: access by device”</span></a></div>
+<p>What each kind of device uses, at home and away. The human surfaces differ; the path to an agent always ends in the same verified send.</p>
+<ul>
+<li>Away from home a device needs only the private network client and its own login.</li>
+<li>There is no password and no pairing: whoever can open the dashboard page can drive your agents.</li>
+<li>If a host is asleep or unreachable, messages wait in the sender’s queue and arrive in order.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>At home</th>
+<th>Away</th>
+<th>Reaches the dashboard by</th>
+<th>Reaches an agent by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phone</td>
+<td>home Wi-Fi + Tailscale</td>
+<td>mobile data or public Wi-Fi + Tailscale</td>
+<td>browser; the page carries the access token</td>
+<td>dashboard chat and inbox; the dashboard runs cct send</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>home Wi-Fi + Tailscale</td>
+<td>any network + Tailscale</td>
+<td>browser</td>
+<td>its own cct: ssh to the host, then cct send; or the dashboard</td>
+</tr>
+<tr>
+<td>Tablet or TV</td>
+<td>home network</td>
+<td>stays at home</td>
+<td>browser</td>
+<td>dashboard chat and inbox</td>
+</tr>
+<tr>
+<td>Desk screens</td>
+<td>home network</td>
+<td>stays at home</td>
+<td>browser</td>
+<td>terminal: cct directly; or the dashboard</td>
+</tr>
+<tr>
+<td>Another host</td>
+<td>ssh</td>
+<td>ssh over Tailscale</td>
+<td>not needed</td>
+<td>cct send host:name, queued if the link is down</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="network-topology-ports-and-services">Network topology: ports and services</h3><a class="sl-anchor-link" href="#network-topology-ports-and-services"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Network topology: ports and services”</span></a></div>
+<p>What listens where. The list is short on purpose: one web port per dashboard, ssh, and everything else is a local socket or a file.</p>
+<ul>
+<li>Nothing binds to all interfaces.</li>
+<li>The dashboard has no password. Locally it admits only its own user; on the private network, any device that reaches the port can use it.</li>
+<li>Agents have no port at all. The only way to tell an agent something is cct send.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Runs on</th>
+<th>Listens on</th>
+<th>Reached by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard</td>
+<td>any host you choose</td>
+<td>http, loopback, port 8765 by default; also the host’s Tailscale address when you opt in</td>
+<td>any browser that reaches the port</td>
+</tr>
+<tr>
+<td>ssh</td>
+<td>every host</td>
+<td>the ssh port, private network only</td>
+<td>cct on your other hosts</td>
+</tr>
+<tr>
+<td>Central database</td>
+<td>primary host</td>
+<td>no port: a file, written through ssh</td>
+<td>the apply verb only</td>
+</tr>
+<tr>
+<td>Daemon, PTY host</td>
+<td>every host</td>
+<td>unix sockets, owner only, peer checked</td>
+<td>local cct only</td>
+</tr>
+<tr>
+<td>Private names + proxy</td>
+<td>primary host (optional)</td>
+<td>private network only</td>
+<td>all your devices</td>
+</tr>
+<tr>
+<td>Agent engines</td>
+<td>every host</td>
+<td>no listening port; outbound HTTPS to the model</td>
+<td>nobody connects in</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="fault-tolerance-and-recovery">Fault tolerance and recovery</h3><a class="sl-anchor-link" href="#fault-tolerance-and-recovery"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Fault tolerance and recovery”</span></a></div>
+<p>Every recovery is bounded, journaled and honest: when cct cannot prove an outcome it says unconfirmed instead of retrying blind.</p>
+<ul>
+<li>The design rule: two holders for anything that must not die, one writer for anything that must not fork.</li>
+<li>Recovery never invents state. It resumes a recorded conversation id from its transcript.</li>
+<li>Small state machines behind these rows are model-checked: send record, outbox, replica, pane state, reaper.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Effect</th>
+<th>Detected by</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Face process crashes</td>
+<td>engine keeps running</td>
+<td>holder sees the hang-up</td>
+<td>respawn the pane, replay the buffer, repaint</td>
+</tr>
+<tr>
+<td>Holder process crashes</td>
+<td>engine alive through the face</td>
+<td>face sees the hang-up</td>
+<td>face starts a new holder and hands over</td>
+</tr>
+<tr>
+<td>tmux server dies</td>
+<td>engines kept as orphans for 1 h</td>
+<td>daemon tick, every 5 s</td>
+<td>paced revive: 3 at a time, 30 s apart, 3 tries</td>
+</tr>
+<tr>
+<td>Host reboots</td>
+<td>processes gone, conversations on disk</td>
+<td>snapshot older than 10 min</td>
+<td>no blind restart; recover resumes each by id</td>
+</tr>
+<tr>
+<td>Sender killed mid-send</td>
+<td>row left open or entered</td>
+<td>next send, watcher</td>
+<td>open: retype. entered: check transcript first</td>
+</tr>
+<tr>
+<td>Link to a host down</td>
+<td>send queued, caller gets rc 9</td>
+<td>ssh connect failure</td>
+<td>ordered drain with backoff; expiry after 24 h</td>
+</tr>
+<tr>
+<td>Primary DB host down</td>
+<td>reads from replica, age shown</td>
+<td>apply unreachable</td>
+<td>writes queue, drain on return, op ids dedupe</td>
+</tr>
+<tr>
+<td>Primary restored from old copy</td>
+<td>a replica is newer than the primary</td>
+<td>sequence went backwards</td>
+<td>pull refused; restore from the newest replica</td>
+</tr>
+<tr>
+<td>Agent stuck on dialog or login</td>
+<td>sends refused with rc 2 or 4</td>
+<td>classifier, each sweep</td>
+<td>human alerted; cct never answers for them</td>
+</tr>
+<tr>
+<td>Human typing in the target</td>
+<td>send would clobber the draft</td>
+<td>draft probe</td>
+<td>stash, send, restore (PTY) or refuse (tmux)</td>
+</tr>
+<tr>
+<td>Leaked or idle agents</td>
+<td>resources drain</td>
+<td>TTL and idle reaper</td>
+<td>asks first, dry by default, KEEP defers a day</td>
+</tr>
+<tr>
+<td>Crash loop</td>
+<td>revive storm</td>
+<td>respawn and retry counters</td>
+<td>bounded: give up loudly, leave the evidence</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="gate-and-deploy">Gate and deploy</h3><a class="sl-anchor-link" href="#gate-and-deploy"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Gate and deploy”</span></a></div>
+<p>A change reaches production only as a frozen commit that passed the full check. The engine and the apps that read its contracts ship together.</p>
+<ul>
+<li>The merge queue refuses a head without a pre-push stamp.</li>
+<li>Rollout touches idle agents only and stops at the first failure.</li>
+<li>Publishing is a human-only step; no agent can run it.</li>
+</ul>
+<p>Relations:</p>
+<ul>
+<li>Dev unit -&gt; Pre-push</li>
+<li>Pre-push -&gt; Review</li>
+<li>Review -&gt; Gate</li>
+<li>Gate -&gt; Deploy</li>
+<li>Deploy -&gt; Rollout</li>
+<li>Gate -&gt; red verdict: back to the owner, with the log</li>
+<li>red verdict: back to the owner, with the log -&gt; Dev unit</li>
+<li>Rollout -&gt; red verdict: back to the owner, with the log: first failure stops it</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Lane</th>
+<th>What runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The gate</td>
+<td>lint and format, strict types, 100% branch coverage, contract tests, reproducible build, privacy scan</td>
+</tr>
+<tr>
+<td>Deep lane (nightly)</td>
+<td>formal models, property tests, all mutations, the suite 20 times, dashboard end to end</td>
+</tr>
+<tr>
+<td>Public release</td>
+<td>export one clean commit, private-word scan, tests in a sandbox, install + selfcheck + uninstall in a container, then a human publishes</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="tech-stack">Tech stack</h3><a class="sl-anchor-link" href="#tech-stack"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tech stack”</span></a></div>
+<p>Boring on purpose: one language, no runtime dependencies, files and ssh. The interesting parts are the guarantees, not the tools.</p>
+<ul>
+<li>The whole engine installs as one file.</li>
+<li>Eleven engines are supported through one adapter table.</li>
+<li>Plugins are opt-in and loaded only from allow-listed folders.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language</td>
+<td>Python 3.10+, standard library only</td>
+<td>one file to install, nothing to audit but cct</td>
+</tr>
+<tr>
+<td>Runtime dependencies</td>
+<td>none</td>
+<td>no supply chain at runtime</td>
+</tr>
+<tr>
+<td>Terminal substrate</td>
+<td>tmux 3.2+ and cct’s own PTY host</td>
+<td>tmux for humans, PTY host for crash safety</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>JSON + JSONL files; SQLite (WAL) for the fleet</td>
+<td>greppable, lock + rename atomicity, no server</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>ssh with a shared connection</td>
+<td>no daemon, no new port, existing trust</td>
+</tr>
+<tr>
+<td>Local IPC</td>
+<td>unix sockets, JSON lines, fd passing</td>
+<td>owner-only, peer checked, no network</td>
+</tr>
+<tr>
+<td>Agent tools</td>
+<td>MCP over stdio (JSON-RPC 2.0)</td>
+<td>each tool runs the same CLI verb</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>stdlib HTTP server, vanilla JS, SSE</td>
+<td>no build step, no framework</td>
+</tr>
+<tr>
+<td>Dashboard clients</td>
+<td>any browser; the page can be installed</td>
+<td>nothing to install on a device</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>systemd user units and timers</td>
+<td>supervision the OS already has</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>container cell per org + egress allowlist broker</td>
+<td>opt-in boundary for untrusted work</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>ruff, mypy strict, pytest, hypothesis, mutation, model checks</td>
+<td>100% branch coverage is the gate</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="key-decisions">Key decisions</h3><a class="sl-anchor-link" href="#key-decisions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Key decisions”</span></a></div>
+<p>Nine choices explain most of the system. Each one trades convenience for a property that can be stated and tested.</p>
+<ul>
+<li>Each row is a short decision record: context, choice, consequence.</li>
+<li>Quality goals in order: no lost or duplicated instruction, no dead agent from a UI fault, works offline, auditable.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Chosen</th>
+<th>Instead of</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport between hosts</td>
+<td>plain ssh, same CLI on both ends</td>
+<td>a cct network daemon</td>
+<td>no new attack surface; latency of one ssh call</td>
+</tr>
+<tr>
+<td>Proof of delivery</td>
+<td>the target’s own transcript</td>
+<td>trusting the keystrokes</td>
+<td>honest rc 5 when unproven</td>
+</tr>
+<tr>
+<td>Delivery semantics</td>
+<td>at most once per id + explicit outcome</td>
+<td>silent retries</td>
+<td>never a duplicate instruction to an agent</td>
+</tr>
+<tr>
+<td>Terminal ownership</td>
+<td>two holders, one writer</td>
+<td>engine directly in the pane</td>
+<td>a UI crash never kills an agent</td>
+</tr>
+<tr>
+<td>Fleet state</td>
+<td>one writable SQLite, replicas everywhere</td>
+<td>multi-writer sync</td>
+<td>no merge conflicts; writes queue offline</td>
+</tr>
+<tr>
+<td>Local state</td>
+<td>files first, DB as a layer</td>
+<td>DB as a hard dependency</td>
+<td>every host works alone</td>
+</tr>
+<tr>
+<td>Pane state</td>
+<td>kernel probes, text as tiebreaker</td>
+<td>reading glyphs</td>
+<td>an engine cannot paint itself idle</td>
+</tr>
+<tr>
+<td>Human contact</td>
+<td>typed items and cards</td>
+<td>text in a terminal</td>
+<td>every ask has an owner, state and route back</td>
+</tr>
+<tr>
+<td>App boundary</td>
+<td>published contracts with fixtures</td>
+<td>apps reading internals</td>
+<td>engine can change without breaking apps</td>
+</tr>
+</tbody>
+</table>
+</div><footer class="sl-flex" data-astro-cid-kjolclhz><div class="meta sl-flex" data-astro-cid-kjolclhz></div><div class="pagination-links print:hidden" dir="ltr" data-astro-cid-ilbh6pvg><a href="/docs/architecture/reliability/" rel="prev" data-astro-cid-ilbh6pvg><svg data-astro-cid-ilbh6pvg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-zqkcq5mx><path d="M17 11H9.41l3.3-3.29a1.004 1.004 0 1 0-1.42-1.42l-5 5a1 1 0 0 0-.21.33 1 1 0 0 0 0 .76 1 1 0 0 0 .21.33l5 5a1.002 1.002 0 0 0 1.639-.325 1 1 0 0 0-.219-1.095L9.41 13H17a1 1 0 0 0 0-2Z"/></svg><span data-astro-cid-ilbh6pvg>Previous<br data-astro-cid-ilbh6pvg><span class="link-title" data-astro-cid-ilbh6pvg>Reliability</span></span></a><a href="/docs/spawn-resolve/" rel="next" data-astro-cid-ilbh6pvg><svg data-astro-cid-ilbh6pvg="true" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.5rem;" data-astro-cid-zqkcq5mx><path d="M17.92 11.62a1.001 1.001 0 0 0-.21-.33l-5-5a1.003 1.003 0 1 0-1.42 1.42l3.3 3.29H7a1 1 0 0 0 0 2h7.59l-3.3 3.29a1.002 1.002 0 0 0 .325 1.639 1 1 0 0 0 1.095-.219l5-5a1 1 0 0 0 .21-.33 1 1 0 0 0 0-.76Z"/></svg><span data-astro-cid-ilbh6pvg>Next<br data-astro-cid-ilbh6pvg><span class="link-title" data-astro-cid-ilbh6pvg>Spawn &amp; resolve</span></span></a></div></footer><nav class="cflair-foot" aria-label="Site links"><a href="/">Home</a><a href="#">Jack out ▲</a></nav><script>window.__cctv = window.__cctv || { has: function () { return true; }, key: function () { document.documentElement.classList.add('cctv-tv'); return 'none'; } };</script></div></div></main></div></div></div></div></body></html>

@@ -4,6 +4,18 @@
   <url><loc>https://jack-in.sh/bench-report/</loc></url>
   <url><loc>https://jack-in.sh/docs/</loc></url>
   <url><loc>https://jack-in.sh/docs/accounts/</loc></url>
+  <url><loc>https://jack-in.sh/docs/adopting/</loc></url>
+  <url><loc>https://jack-in.sh/docs/agent-formations/</loc></url>
+  <url><loc>https://jack-in.sh/docs/agent-naming/</loc></url>
+  <url><loc>https://jack-in.sh/docs/agent-roles/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/communication/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/data/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/for-contributors-and-agents/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/network/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/reliability/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/state-machines/</loc></url>
+  <url><loc>https://jack-in.sh/docs/architecture/structure/</loc></url>
   <url><loc>https://jack-in.sh/docs/branch-backup/</loc></url>
   <url><loc>https://jack-in.sh/docs/config/</loc></url>
   <url><loc>https://jack-in.sh/docs/dashboard/</loc></url>
@@ -37,10 +49,12 @@
   <url><loc>https://jack-in.sh/docs/picker-top/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/calls/</loc></url>
+  <url><loc>https://jack-in.sh/docs/plugins/cellclaude/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/cells/</loc></url>
-  <url><loc>https://jack-in.sh/docs/plugins/coming/</loc></url>
+  <url><loc>https://jack-in.sh/docs/plugins/fetch/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/home/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/kanban/</loc></url>
+  <url><loc>https://jack-in.sh/docs/plugins/sbie/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/writing/</loc></url>
   <url><loc>https://jack-in.sh/docs/privacy/</loc></url>
   <url><loc>https://jack-in.sh/docs/quickstart/</loc></url>
@@ -54,8 +68,11 @@
   <url><loc>https://jack-in.sh/docs/remote/</loc></url>
   <url><loc>https://jack-in.sh/docs/resume-identity/</loc></url>
   <url><loc>https://jack-in.sh/docs/send/</loc></url>
+  <url><loc>https://jack-in.sh/docs/skill-hill-climb/</loc></url>
+  <url><loc>https://jack-in.sh/docs/skill-hub/</loc></url>
   <url><loc>https://jack-in.sh/docs/skills/</loc></url>
   <url><loc>https://jack-in.sh/docs/spawn-resolve/</loc></url>
+  <url><loc>https://jack-in.sh/docs/swarm-on-the-go/</loc></url>
   <url><loc>https://jack-in.sh/docs/versioning/</loc></url>
   <url><loc>https://jack-in.sh/docs/whats-new/</loc></url>
   <url><loc>https://jack-in.sh/plugins/</loc></url>
