@@ -293,3 +293,6 @@ h2{font-family:var(--brand-font-display);font-weight:700;text-transform:uppercas
 
 .works-track li.wmb img.bl[src*="claude"],.works-track li.wmb img.bl[src*="codex"]{height:28px}
 .works-track li.wmb img.bl[src*="openssh"]{height:34px}
+
+#shape .angle-logo{margin:0 0 10px}
+#shape .angle-logo img{display:inline-block;height:30px;width:auto;padding:3px;background:#f4f6f8;border-radius:6px}
