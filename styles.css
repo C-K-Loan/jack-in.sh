@@ -311,3 +311,4 @@ h2{font-family:var(--brand-font-display);font-weight:700;text-transform:uppercas
 .works-sub{margin-top:24px}
 .box-icon{display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-6px;color:#00e5f0}
 .logo-icon{padding:2px;background:#f4f6f8;border-radius:5px;object-fit:contain}
+.works h2.works-title{font:600 14px var(--brand-font-mono);letter-spacing:.24em;margin:0 0 14px;text-shadow:none}
