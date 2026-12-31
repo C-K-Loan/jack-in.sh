@@ -302,3 +302,5 @@ h2{font-family:var(--brand-font-display);font-weight:700;text-transform:uppercas
 .models-row li{display:inline-block;margin:0 12px 10px 0;padding:8px 16px 8px 12px;border:1px solid rgba(138,166,173,.35);border-radius:10px;font:600 18px var(--brand-font-display);color:#8aa6ad}
 .models-row img{display:inline-block;width:24px;height:24px;margin-right:9px;vertical-align:middle;background:#f4f6f8;border-radius:5px;padding:2px}
 .models-row span{vertical-align:middle}
+
+.not-in-release{grid-column:1/-1;font-size:.95rem;opacity:.7}
