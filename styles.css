@@ -304,3 +304,10 @@ h2{font-family:var(--brand-font-display);font-weight:700;text-transform:uppercas
 .models-row span{vertical-align:middle}
 
 .not-in-release{grid-column:1/-1;font-size:.95rem;opacity:.7}
+.works-view{white-space:normal;overflow:visible}
+.works-track{display:block;white-space:normal;-webkit-animation:none;animation:none;transform:none}
+.works-track.dup{display:none}
+.works-track li{margin:0 12px 10px 0}
+.works-sub{margin-top:24px}
+.box-icon{display:inline-block;width:22px;height:22px;margin-right:10px;vertical-align:-6px;color:#00e5f0}
+.logo-icon{padding:2px;background:#f4f6f8;border-radius:5px;object-fit:contain}
