@@ -9,7 +9,7 @@
 <body>
   <header class="topbar">
     <a class="wordmark" href="/" aria-label="jack-in home"><svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="3" fill="#05060c" stroke="#00e5f0" stroke-width="1.5"/><path d="M9 17C4 17 4 26 12 26" fill="none" stroke="#ff2bd6" stroke-width="2.6" stroke-linecap="round"/><rect x="9" y="10" width="9" height="14" fill="#00e5f0"/><rect x="18" y="14" width="8" height="6" fill="#e8ffff"/><rect x="21" y="14" width="1.2" height="6" fill="#05060c"/><rect x="23.6" y="14" width="1.2" height="6" fill="#05060c"/></svg>jack-in</a>
-    <nav aria-label="Main navigation"><a href="#story">Why it exists</a><a href="#system">How it works</a><a href="/plugins/">Plugin Marketplace</a><a href="/docs/">Docs <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#system">How it works</a><a href="/plugins/">Plugin Marketplace</a><a href="/docs/">Docs <span aria-hidden="true">↗</span></a></nav>
     <a class="top-cta" href="#start">Jack in <span aria-hidden="true">↗</span></a>
   </header>
   <main>
@@ -76,13 +76,6 @@
       </div>
       <p class="story-note">This is the current shape. <span id="shape-clock" hidden></span></p>
       <script>(function(){var el=document.getElementById("shape-clock");if(!el||!window.fetch)return;fetch("/release.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.version)return;var t=Date.parse(d.next);function p(n){return (n<10?"0":"")+n;}function tick(){var s=Math.floor((t-Date.now())/1000);el.textContent=d.version+(s>0?" · T minus "+p(Math.floor(s/3600))+":"+p(Math.floor(s/60)%60)+":"+p(s%60)+" until the next shape":"");}el.hidden=false;tick();if(t)setInterval(tick,1000);}).catch(function(){});})();</script>
-    </section>
-    <section class="story section" id="story">
-      <div class="section-side"><span class="section-no">A / THE STORY</span><span class="side-line"></span><span>WHY THIS EXISTS</span></div>
-      <div class="story-body"><p class="kicker">THE PROBLEM IS BETWEEN THE MACHINES</p>
-        <h2>Agent swarms that span machines fail at the seams: links drop, processes die, and work has to move. In a two-host test rig, jack-in delivered 1,000 of 1,000 ordered messages through eight injected faults with none lost, duplicated or reordered, and its next message revived an agent after each of 15 induced crashes. That durability costs about 35 times more memory per agent than herdr and a slower spawn, while cross-host send latency is comparable.</h2>
-        <p class="story-note"><span class="note-mark">↳</span> These are results from one emulated two-host rig. They describe this run, not a guarantee or a host power-failure test.</p>
-      </div>
     </section>
     <section class="system section" id="system">
       <div class="section-heading"><div><p class="kicker">DISTRIBUTED BY DESIGN</p><h2>Keep coordination<br>when the link doesn’t.</h2></div><p class="section-intro">Sessions have names. Messages have receipts. If a route breaks, a sender-side outbox can hold the message for replay. A shared view makes the whole fleet legible.</p></div>
