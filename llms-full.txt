@@ -4506,7 +4506,7 @@ Sending to the agent, the monitor and `cct <name>` (attach) work as before. Only
 
 ## Transcript backup
 
-Each fleet has a backup flag. It is **off** for a private fleet and on for any other. Turning a private fleet's backup on, or turning any backup off, asks for the human. `cct transcripts purge` removes existing copies; only the human can apply it, and only for a private fleet.
+Each fleet has a backup flag. It is **off** for a private fleet and on for any other. Turning a private fleet's backup on, or turning any backup off, asks for the human. `cct transcripts purge` is a dry run: it lists the existing backup copies of a fleet whose backup is off. `--apply` is switched off in this version, so the command removes nothing.
 
 The backup follows no link an agent planted, copies opencode's `tool-output` files before opencode deletes them, and limits how long a damaged database can hold it up. The store itself is opt-in ([Branch and backup](/docs/branch-backup/)).
 
@@ -4836,7 +4836,7 @@ Guide: [Doctor](/docs/doctor/).
 A live view of resource use by managed sessions.
 
 ```
-cct top [interval]
+cct top [--interval <s>]
 ```
 
 Who: anyone. Guide: [Picker and top](/docs/picker-top/#cct-top).
@@ -5374,7 +5374,7 @@ cct transcripts purge --fleet <org>/<fleet> [--apply]
 cct transcripts backfill-tags [--apply]
 ```
 
-`restore` here restores a backup file; it is not [`cct restore`](/docs/reference/lifecycle/#cct-restore). `backfill-tags` fills in the owner tag on older index rows. `purge` previews by default; `--apply` is **human only** and only works on a private fleet.
+`restore` here restores a backup file; it is not [`cct restore`](/docs/reference/lifecycle/#cct-restore). `backfill-tags` fills in the owner tag on older index rows. `purge` is a dry run: it lists the existing backup copies of a fleet whose backup is off. `--apply` is switched off in this version, so the command removes nothing.
 
 Guide: [Branching and backup](/docs/branch-backup/#backup), [Privacy](/docs/privacy/).
 
