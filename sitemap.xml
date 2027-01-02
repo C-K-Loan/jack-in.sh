@@ -6,6 +6,7 @@
   <url><loc>https://jack-in.sh/docs/accounts/</loc></url>
   <url><loc>https://jack-in.sh/docs/adopting/</loc></url>
   <url><loc>https://jack-in.sh/docs/agent-formations/</loc></url>
+  <url><loc>https://jack-in.sh/docs/agent-hierarchy/</loc></url>
   <url><loc>https://jack-in.sh/docs/agent-naming/</loc></url>
   <url><loc>https://jack-in.sh/docs/agent-roles/</loc></url>
   <url><loc>https://jack-in.sh/docs/architecture/</loc></url>
@@ -17,7 +18,9 @@
   <url><loc>https://jack-in.sh/docs/architecture/state-machines/</loc></url>
   <url><loc>https://jack-in.sh/docs/architecture/structure/</loc></url>
   <url><loc>https://jack-in.sh/docs/branch-backup/</loc></url>
+  <url><loc>https://jack-in.sh/docs/cite-the-human/</loc></url>
   <url><loc>https://jack-in.sh/docs/config/</loc></url>
+  <url><loc>https://jack-in.sh/docs/core/</loc></url>
   <url><loc>https://jack-in.sh/docs/dashboard/</loc></url>
   <url><loc>https://jack-in.sh/docs/db/</loc></url>
   <url><loc>https://jack-in.sh/docs/doctor/</loc></url>
@@ -35,8 +38,19 @@
   <url><loc>https://jack-in.sh/docs/engines/qwen/</loc></url>
   <url><loc>https://jack-in.sh/docs/engines/vibe/</loc></url>
   <url><loc>https://jack-in.sh/docs/fleets-tags/</loc></url>
+  <url><loc>https://jack-in.sh/docs/formations/</loc></url>
+  <url><loc>https://jack-in.sh/docs/harness-infra-roles/</loc></url>
   <url><loc>https://jack-in.sh/docs/heartbeat/</loc></url>
+  <url><loc>https://jack-in.sh/docs/how-to-voice-mode/</loc></url>
+  <url><loc>https://jack-in.sh/docs/hub/</loc></url>
+  <url><loc>https://jack-in.sh/docs/hub/agents/</loc></url>
+  <url><loc>https://jack-in.sh/docs/hub/plugins/</loc></url>
+  <url><loc>https://jack-in.sh/docs/hub/skills/</loc></url>
+  <url><loc>https://jack-in.sh/docs/hyperspace/</loc></url>
+  <url><loc>https://jack-in.sh/docs/input-modes/</loc></url>
+  <url><loc>https://jack-in.sh/docs/install-manual/</loc></url>
   <url><loc>https://jack-in.sh/docs/install/</loc></url>
+  <url><loc>https://jack-in.sh/docs/message-log/</loc></url>
   <url><loc>https://jack-in.sh/docs/model/</loc></url>
   <url><loc>https://jack-in.sh/docs/model/cross-host-fleets/</loc></url>
   <url><loc>https://jack-in.sh/docs/model/handoff/</loc></url>
@@ -48,6 +62,7 @@
   <url><loc>https://jack-in.sh/docs/monitor-reap/</loc></url>
   <url><loc>https://jack-in.sh/docs/picker-top/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/</loc></url>
+  <url><loc>https://jack-in.sh/docs/plugins/by-category/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/calls/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/cellclaude/</loc></url>
   <url><loc>https://jack-in.sh/docs/plugins/cells/</loc></url>
@@ -67,13 +82,20 @@
   <url><loc>https://jack-in.sh/docs/reference/spawn/</loc></url>
   <url><loc>https://jack-in.sh/docs/remote/</loc></url>
   <url><loc>https://jack-in.sh/docs/resume-identity/</loc></url>
+  <url><loc>https://jack-in.sh/docs/security/</loc></url>
+  <url><loc>https://jack-in.sh/docs/security/sandbox/</loc></url>
   <url><loc>https://jack-in.sh/docs/send/</loc></url>
   <url><loc>https://jack-in.sh/docs/skill-hill-climb/</loc></url>
   <url><loc>https://jack-in.sh/docs/skill-hub/</loc></url>
+  <url><loc>https://jack-in.sh/docs/skills-and-agents/</loc></url>
   <url><loc>https://jack-in.sh/docs/skills/</loc></url>
   <url><loc>https://jack-in.sh/docs/spawn-resolve/</loc></url>
   <url><loc>https://jack-in.sh/docs/swarm-on-the-go/</loc></url>
   <url><loc>https://jack-in.sh/docs/versioning/</loc></url>
   <url><loc>https://jack-in.sh/docs/whats-new/</loc></url>
+  <url><loc>https://jack-in.sh/hub/</loc></url>
+  <url><loc>https://jack-in.sh/hub/agents/</loc></url>
+  <url><loc>https://jack-in.sh/hub/plugins/</loc></url>
+  <url><loc>https://jack-in.sh/hub/skills/</loc></url>
   <url><loc>https://jack-in.sh/plugins/</loc></url>
 </urlset>
